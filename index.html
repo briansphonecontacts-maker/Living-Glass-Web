@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Living Glass v0.9.4 · Aquarium Studio</title><style>*{box-sizing:border-box}body{margin:0;background:#071c20;color:#e5f5ed;font:15px system-ui}canvas{display:block;touch-action:none;width:100%;height:100%}#view{position:fixed;inset:0}header,footer{position:fixed;left:12px;right:12px;background:#092328c9;border:1px solid #ffffff30;border-radius:16px;padding:12px;backdrop-filter:blur(12px)}header{top:12px;pointer-events:none}footer{bottom:12px;max-height:45vh;overflow:auto}button,select{background:#24484a;color:white;border:1px solid #ffffff35;border-radius:10px;padding:10px;margin:3px;font:inherit}small{color:#b3d1c7}#status{margin:5px} 
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Living Glass v0.9.6 · Aquarium Studio</title><style>*{box-sizing:border-box}body{margin:0;background:#071c20;color:#e5f5ed;font:15px system-ui}canvas{display:block;touch-action:none;width:100%;height:100%}#view{position:fixed;inset:0}header,footer{position:fixed;left:12px;right:12px;background:#092328c9;border:1px solid #ffffff30;border-radius:16px;padding:12px;backdrop-filter:blur(12px)}header{top:12px;pointer-events:none}footer{bottom:12px;max-height:45vh;overflow:auto}button,select{background:#24484a;color:white;border:1px solid #ffffff35;border-radius:10px;padding:10px;margin:3px;font:inherit}small{color:#b3d1c7}#status{margin:5px} 
 header{left:10px;right:auto;top:max(8px,env(safe-area-inset-top));padding:7px 10px;font-size:12px;background:#09232899}header small{display:none}#quick{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));right:10px;display:flex;gap:5px;z-index:5}#quick button{margin:0;background:#12363ddd;min-height:44px}footer{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 54px);max-height:60dvh;overscroll-behavior:contain;z-index:4;padding:10px}footer[hidden]{display:none!important}.drawerHead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-10px;background:#102f35;z-index:1;padding:4px;border-radius:8px}#profile{position:fixed;left:10px;right:10px;top:48px;z-index:3;pointer-events:none;font-size:12px;max-width:420px}body.relaxed header,body.relaxed #profile,body.relaxed #quickFeed{display:none!important} @media(min-width:700px){footer{left:auto;width:420px}} body.tv #quick,body.tv header,body.tv #profile,body.tv footer{display:none!important}#tvExit{display:none;position:fixed;z-index:10;right:12px;bottom:12px}body.tv.reveal #tvExit{display:block}#tvPanel label{display:block;margin:8px 0}#tvPanel input[type=url]{display:block;width:100%;min-width:0;background:#071c20;color:#e5f5ed;border:1px solid #ffffff35;border-radius:8px;padding:10px;font:inherit}#tvPanel small[role=status]{display:block;margin:6px 0;line-height:1.4;overflow-wrap:anywhere}#ytDock[hidden]{display:none!important}#ytDock a,#tvPanel a{color:#9ce6dc}#ytFrame iframe{display:block;width:100%;min-width:200px;min-height:200px;border:0}#ytDock{max-height:95dvh;overflow:auto}#ytDockHead{display:flex;justify-content:space-between;align-items:center;gap:8px}#ytDockStatus{display:block;padding:5px;overflow-wrap:anywhere}/* Desktop-first controls keep the glass clear. */
 :root{color-scheme:dark;--lg-ink:#e8f8f3;--lg-dim:#aac4c0}
 body{background:#101818;color:var(--lg-ink)}
@@ -147,42 +147,92 @@ body.lofi-active #quick #quickFeed{display:none}
 #twinRoom #twinSounds{background:#213a44;color:#e5f9f1;min-height:39px}
 #twinRoom #twinSounds[aria-pressed=false]{background:#2b2730;color:#dfd2e6}
 @media(max-width:530px){.twin-corner{flex-direction:column;gap:3px;align-items:flex-end}#twinRoom #twinSounds,#twinRoom #twinExit{min-height:30px;padding:5px 7px;font-size:11px}.twin-top{padding-right:1px}}
-</style></head><body><dialog id="twinRoom" aria-labelledby="twinTitle">
- <div class="twin-scene"><canvas id="twinCanvas" aria-label="Interactive play aquarium. Tap a fish to say hello or drag to lead the school."></canvas></div>
- <div class="twin-top"><div><p class="twin-kicker">LIVING GLASS SANDBOX</p><h2 id="twinTitle">ULTRA TWIN MODE</h2></div><div class="twin-corner"><button id="twinSounds" aria-label="Sandbox sound effects" aria-pressed="true">Sound: on</button><button id="twinExit" autofocus>← Main menu</button></div></div>
- <div class="twin-profiles" aria-label="Choose a saved play tank">
-  <button data-twin="0" aria-pressed="true">✦ Star Tank</button><button data-twin="1" aria-pressed="false">☾ Moon Tank</button>
+</style><style>#twinRoom[open]{display:grid;grid-template-rows:auto minmax(100px,1fr) auto;background:#102225;color:#f3f6ee}
+#twinRoom button{min-width:0}
+#twinRoom .tw-header{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;align-items:center;padding:8px 12px;background:#14272b;border-bottom:1px solid #536d68}
+#twinRoom .tw-heading h2{font-size:clamp(16px,3vw,31px);letter-spacing:.04em;color:#f5f2d1;text-shadow:none}
+.tw-heading .twin-kicker{font-size:8px}
+#twinRoom .tw-header .twin-profiles,#twinRoom .tw-header .tw-corner{position:static;transform:none;display:flex;gap:5px;width:auto;max-width:none}
+#twinRoom .tw-header .tw-corner{justify-content:flex-end}
+#twinRoom .tw-header button{min-height:44px;box-shadow:none;border-radius:9px;padding:4px 8px;background:#263d40;border-color:#597779;color:#f4faec;font-size:12px;white-space:normal;line-height:1.08}
+#twinRoom .tw-header button[aria-pressed=true]:not(#twinSounds){background:#fff0ab;border-color:#ffe38a;color:#27264a}
+#twinRoom #tw-main{display:grid;grid-template-columns:168px minmax(0,1fr) 168px;min-height:0;min-width:0}
+#twinRoom .twin-scene{grid-column:2;grid-row:1;position:relative;inset:auto;overflow:hidden;min-height:0;min-width:0;background:#0e2a32;border:1px solid #557d79}
+#twinRoom .twin-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#twinRoom .tw-pane{display:contents}
+#twinRoom .tw-build,#twinRoom .tw-play{align-content:center;display:grid;gap:4px;padding:5px;background:#14272b;min-width:0}
+#twinRoom .tw-build{grid-column:1;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr))}
+#twinRoom .tw-play{grid-column:3;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr))}
+#twinRoom .tw-bottom{min-width:0;padding:5px 7px 7px;background:#14272b;border-top:1px solid #435c5b}
+#twinRoom .tw-extra{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;max-width:820px;margin-inline:auto}
+#twinRoom .tw-button{color:#f2f8f7;background:#253b3e;border:1px solid #536f6e;box-shadow:none;border-radius:8px;min-height:44px;padding:3px 1px;font:750 clamp(9px,1.53vw,12px)/1.1 system-ui;display:grid;grid-template-rows:19px auto;place-content:center;justify-items:center;gap:2px;text-align:center;white-space:normal;cursor:pointer;touch-action:manipulation}
+#twinRoom .tw-button svg{width:19px;height:19px;color:#9be4d6;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#twinRoom .tw-play .tw-button svg{color:#e8bb86}#twinRoom .tw-extra .tw-button svg{color:#f8bacb}
+#twinRoom #twinFeed{color:#ffffda!important;background:#315853!important}
+#twinRoom #twinErase:not([aria-pressed=true]){background:#57374b;color:#ffebf3;border-color:#a76c8e}
+#twinRoom #twinErase:not([aria-pressed=true]) svg{color:#ffb8df}
+#twinRoom .tw-button[aria-pressed=true]{background:#fff0a9!important;border:2px solid #fff9d1;color:#302942!important;outline:1px solid #522e5e}
+#twinRoom .tw-button[aria-pressed=true] svg{color:#583b68}
+#twinRoom #twinHint{position:static;max-width:none;transform:none;width:auto;margin:0 auto 4px;background:none;min-height:18px;padding:0 2px;color:#d6f4e8;font:750 clamp(11px,1.5vw,14px)/1.2 system-ui}
+#twinRoom[data-brush=erase] canvas#twinCanvas{cursor:crosshair}
+#twinRoom[data-brush=sand] canvas#twinCanvas,#twinRoom[data-brush=rainbowSand] canvas#twinCanvas{cursor:crosshair}
+@media(min-width:760px) and (min-height:430px){#twinRoom .tw-build,#twinRoom .tw-play{gap:2px;padding:4px 6px}#twinRoom .tw-button{min-height:44px}}
+@media(max-width:759px),(max-height:429px){
+ #twinRoom[open]{grid-template-rows:auto minmax(90px,1fr) auto auto}
+ #twinRoom #tw-main{display:contents}
+ #twinRoom .twin-scene{grid-row:2;grid-column:1}
+ #twinRoom .tw-pane{grid-row:3;grid-column:1;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;padding:3px 4px 0;background:#14272b}
+ #twinRoom .tw-build,#twinRoom .tw-play{display:contents}
+ #twinRoom .tw-bottom{grid-row:4;grid-column:1;border:0;padding:3px 4px 5px}
+ #twinRoom .tw-extra{gap:3px}
+ #twinRoom .tw-button{font-size:9px;min-height:43px;grid-template-rows:17px auto}
+ #twinRoom .tw-button svg{width:17px;height:17px}
+ #twinRoom .tw-header{padding:5px 7px;gap:5px}
+}
+@media(max-width:600px){
+ #twinRoom .tw-pane{grid-template-columns:repeat(7,minmax(0,1fr))}
+ #twinRoom .tw-header{grid-template-columns:1fr auto}
+ #twinRoom .tw-header .twin-profiles{grid-column:1/-1;justify-content:center;grid-row:2}
+ #twinRoom .tw-header .tw-corner{grid-column:2;grid-row:1}
+ #twinRoom .tw-header button{padding:2px 6px;min-height:35px;font-size:10px}
+ #twinRoom .tw-heading h2{font-size:clamp(13px,4.3vw,22px)}
+}
+@media(max-height:380px) and (min-width:601px){#twinRoom .tw-pane{grid-template-columns:repeat(13,minmax(0,1fr))}#twinRoom .tw-button{min-height:40px}}
+</style><style>
+@media(min-width:760px) and (min-height:430px){
+ #twinRoom #tw-main{grid-template-columns:179px minmax(0,1fr) 132px}
+ #twinRoom .tw-build{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#twinRoom #twinCity{border-color:#a7b38f;color:#fff3c9;background:#39483e}
+#twinRoom #twinCity svg{color:#efd393}
+</style><style>
+#twinRoom{touch-action:pan-x pan-y}
+#twinRoom .twin-scene canvas{transform:scale(var(--twin-view-zoom,1));transform-origin:50% 50%}
+#twinRoom .tw-extra{grid-template-columns:repeat(7,minmax(0,1fr))}
+#twinRoom #twinFit{background:#35455a;color:#eef8fa;outline:none;border:1px solid #8ec1d4}
+#twinRoom #twinFit svg{color:#c6eef7}
+#twinRoom #twinFit[aria-pressed=true]{background:#35455a!important;color:#eef8fa!important}
+#twinRoom .tw-button[data-disaster=quake] span{font-size:.82em;letter-spacing:-.022em}
+@media(min-width:760px) and (min-height:430px){
+ #twinRoom #tw-main{grid-template-rows:minmax(0,1fr)}
+ #twinRoom .tw-build,#twinRoom .tw-play{height:100%;align-content:stretch;align-items:stretch;padding:4px;gap:3px}
+ #twinRoom .tw-build{grid-template-rows:repeat(5,minmax(0,1fr))}
+ #twinRoom .tw-play{grid-template-rows:repeat(6,minmax(0,1fr))}
+ #twinRoom .tw-button{min-height:0;height:100%;max-height:51px;align-self:center;overflow:hidden}
+ #twinRoom .tw-extra .tw-button{min-height:42px}
+}
+</style></head><body>
+<dialog id="twinRoom" aria-labelledby="twinTitle">
+ <div class="tw-header"><div class="tw-heading"><p class="twin-kicker">LIVING GLASS SANDBOX</p><h2 id="twinTitle">ULTRA TWIN MODE</h2></div>
+ <div class="twin-profiles" aria-label="Choose a saved play tank"><button data-twin="0" aria-pressed="true">✦ Star Tank</button><button data-twin="1" aria-pressed="false">☾ Moon Tank</button></div>
+ <div class="tw-corner"><button id="twinSounds" aria-label="Sandbox sound effects" aria-pressed="true">Sound: on</button><button id="twinExit" autofocus>← Main menu</button></div></div>
+ <div id="tw-main">
+  <div class="twin-scene"><canvas id="twinCanvas" aria-label="Interactive 3D aquarium. Tap or drag the fish, or pick a tool."></canvas></div>
+  <div class="tw-pane"><div class="tw-build" role="group" aria-label="Build and sculpt"><button type="button" class="tw-button" id="twinPlay" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 13V7a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6a5 5 0 0 1-5 5h-3a4 4 0 0 1-3-1l-5-5a1.6 1.6 0 0 1 2-2l2 2"/></svg><span>Play</span></button><button type="button" class="tw-button" id="twinErase" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13l9-9 7 7-9 9H7l-3-3c-1-1-1-3 0-4z M9 8l7 7 M11 20h10"/></svg><span>Eraser</span></button><button type="button" class="tw-button" data-add="fish"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12 2 7l5 3c4-5 11-4 15 2-4 6-11 7-15 2l-5 3z M17 11h.1"/></svg><span>Fish</span></button><button type="button" class="tw-button" data-add="school"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 7l3 2c3-4 7-3 10 0-3 4-7 4-10 1l-3 2z M8 16l3 2c3-4 7-3 10 0-3 4-7 4-10 1l-3 2z"/></svg><span>School</span></button><button type="button" class="tw-button" data-add="shark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 15c4-1 5-4 9-5l3-6 3 6c2 0 4 1 5 3l-5 2-2 3h-3l1-3H7l-5 4z M18 12h.1"/></svg><span>Tiny shark</span></button><button type="button" class="tw-button" data-add="jelly"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 18 0z M6 12v4c0 2 2 2 2 4 M11 12v7 M15 12c0 2-1 3 1 5l1 3 M19 12v4"/></svg><span>Jellyfish</span></button><button type="button" class="tw-button" data-place="castle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20V7h3V4h2v3h3v6h2V7h3V4h2v3h3v13z M10 20v-4h4v4"/></svg><span>Castle</span></button><button type="button" class="tw-button" data-place="coral" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21V5m0 11L6 12 4 7m2 5-2 1m8 4 6-5 2-5m-2 5 2 2M8 3l4 5 4-5"/></svg><span>Coral</span></button><button type="button" class="tw-button" data-place="gem" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9 8 3h8l4 6-8 12z M4 9h16M10 3 8 9l4 12 4-12-2-6"/></svg><span>Crystals</span></button><button type="button" class="tw-button" data-place="chest" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8H3z M3 12h18 M10 11h4v5h-4z"/></svg><span>Treasure</span></button><button type="button" class="tw-button" data-sand="sand" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h10m-9 1v4l4 4-4 4v4m8-16v4l-4 4 4 4v4M7 21h10m-7-3 2-2 2 2"/></svg><span>Pour sand</span></button><button type="button" class="tw-button" data-sand="rainbowSand" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19v-4a9 9 0 0 1 18 0v4 M6 19v-4a6 6 0 0 1 12 0v4 M9 19v-4a3 3 0 0 1 6 0v4"/></svg><span>Rainbow sand</span></button><button type="button" class="tw-button" data-sand="scoop" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 10l6-6m-3 1 2 2M13 9l3 3-6 8c-2 1-4 0-6-3l7-7z"/></svg><span>Scoop sand</span></button><button type="button" class="tw-button" id="twinUndo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6 4 10l4 4M4 10h10a5 5 0 1 1 0 10h-3"/></svg><span>Undo</span></button></div><div class="tw-play" role="group" aria-label="Feed and go wild"><button type="button" class="tw-button" id="twinFit" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5m8-6v6m-3-3h6"/></svg><span>Fit view</span></button><button type="button" class="tw-button" id="twinCity"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 20h20M3 20V9h5V4h7v7h6v9M11 7v2m1 3v2m5 0v2M5 12v2m0 2v1M10 20v-4h4v4"/></svg><span>Build city</span></button><button type="button" class="tw-button" id="twinFeed"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6v4l3 4v8H6v-8l3-4z M9 3h6 M10 14h.1m4 2h.1m1-4h.1"/></svg><span>Feed fish</span></button><button type="button" class="tw-button" id="twinBubbles"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 15a6 6 0 1 0-12 0 6 6 0 1 0 12 0z M22 7a4 4 0 1 0-8 0 4 4 0 1 0 8 0z M19 18a2 2 0 1 0-4 0 2 2 0 1 0 4 0z"/></svg><span>Bubble storm</span></button><button type="button" class="tw-button" data-chaos="disco"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2v3M20 4l-2 2M4 4l2 2M20 13a8 8 0 1 0-16 0 8 8 0 1 0 16 0z M4 13h16m-14-4h12m-12 8h12m-6-12v16"/></svg><span>Fish disco</span></button><button type="button" class="tw-button" data-chaos="giant"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l5 5m11-5-5 5m5 11-5-5m-11 5 5-5"/></svg><span>Giant fish</span></button><button type="button" class="tw-button" data-chaos="whirlpool"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11c0 6-6 10-11 8-4-1-6-5-4-8 2-4 8-4 10 0 1 3-2 5-4 4-2-1-2-3 0-4M3 14c-1-5 3-10 9-10 4 0 7 2 8 4"/></svg><span>Whirlpool</span></button><button type="button" class="tw-button" data-chaos="rainbow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19v-4a9 9 0 0 1 18 0v4 M6 19v-4a6 6 0 0 1 12 0v4 M9 19v-4a3 3 0 0 1 6 0v4"/></svg><span>Rainbow rain</span></button><button type="button" class="tw-button" data-chaos="night"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 16A8 8 0 0 1 8 5a9 9 0 1 0 11 11z M17 5h4m-2-2v4"/></svg><span>Lights off</span></button><button type="button" class="tw-button" data-disaster="quake"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 16h4l2-9 3 13 3-16 3 12h5"/></svg><span>Earthquake</span></button><button type="button" class="tw-button" data-disaster="wave"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 18h20m-19-5c5-4 6-8 11-8 5 0 7 6 4 8-2 1-4-1-3-3-4 1-4 4-1 5"/></svg><span>Big wave</span></button><button type="button" class="tw-button" data-disaster="meteor"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3l6 6M4 9l3 3m4-8 4 4m5 6a5 5 0 1 0-10 0 5 5 0 1 0 10 0z"/></svg><span>Meteors</span></button></div></div>
  </div>
- <div id="twinHint" role="status" aria-live="polite">Tap the glass or drag to lead the fish!</div>
- <form id="twinNameForm" hidden><label for="twinName">Name this fish</label><input id="twinName" maxlength="24" autocomplete="off" placeholder="Fish name"><div><button type="submit">Save name</button><button type="button" id="twinCancelName">Cancel</button></div></form>
- <div class="twin-tools">
-  <button id="twinAdd" aria-expanded="false" aria-controls="twinAddTray">＋ Add stuff</button>
-  <button id="twinChaos" aria-expanded="false" aria-controls="twinChaosTray">⚡ Go wild</button>
-  <button id="twinFeed">✦ Feed fish</button>
-  <button id="twinThemes" aria-controls="twinThemesTray" aria-expanded="false">♡ Themes</button>
-  <button id="twinReset" aria-label="Reset this play tank">↺ Reset</button>
- </div>
- <div class="twin-tray" id="twinAddTray" hidden aria-label="Add stuff">
-  <button data-add="fish">＋ Fish</button><button data-add="school">＋ School</button><button data-add="shark">＋ Tiny shark</button><button data-add="jelly">＋ Jellyfish</button>
-  <button data-place="castle">♜ Castle</button><button data-place="coral">✿ Coral</button><button data-place="gem">◆ Crystals</button><button data-place="chest">▣ Treasure</button>
-  <button data-sand="sand">Pour sand</button><button data-sand="rainbowSand">Rainbow sand</button><button data-sand="scoop">Scoop sand</button><button id="twinErase">✕ Eraser</button><button id="twinUndo">↶ Undo</button><button data-tray-done>Done</button>
- </div>
- <div class="twin-tray" id="twinChaosTray" hidden aria-label="Go wild">
-  <button data-disaster="quake">Earthquake</button><button data-disaster="wave">Big wave</button><button data-disaster="meteor">Meteor shower</button><button id="twinBubbles">◌ Bubble storm</button><button data-chaos="disco">✦ Fish disco</button><button data-chaos="giant">◎ Giant fish</button>
-  <button data-chaos="whirlpool">⟳ Whirlpool</button><button data-chaos="rainbow">✧ Rainbow rain</button><button data-chaos="night">☾ Lights off</button><button data-chaos="normal">Calm down</button><button id="twinHello">♥ Name a fish</button><button data-tray-done>Done</button>
- </div>
- <div class="twin-tray" id="twinThemesTray" hidden aria-label="Sandbox themes">
-  <button data-theme-pick="classic" aria-pressed="true">Classic</button><button data-theme-pick="glitter" aria-pressed="false">✦ Glitter Mode</button>
-  <button data-theme-pick="kitty" aria-pressed="false">♡ Hello Kitty Mode</button><button data-theme-pick="kitten" aria-pressed="false">☾ Cute Kitten Mode</button><button data-tray-done>Done</button>
- </div>
- <div class="twin-tray twin-reset" id="twinResetTray" hidden aria-label="Reset this play tank">
-  <p>Start fresh in <strong id="twinResetName"></strong>? The other tank stays as it is.</p>
-  <button id="twinStarter">Starter fish</button><button id="twinEmpty">Empty tank</button><button data-tray-done>Cancel</button>
- </div>
- <button id="twinDonePlacing" hidden>✓ Done</button>
-
+ <div class="tw-bottom"><div id="twinHint" role="status" aria-live="polite">Tap a tool, or tap the glass to play.</div><div class="tw-extra" role="group" aria-label="Themes and reset"><button type="button" class="tw-button" data-chaos="normal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M6 7h12M6 17h12"/></svg><span>Calm down</span></button><button type="button" class="tw-button" data-theme-pick="classic" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18v14H3z m2 4c5-2 8 2 14 0 M11 13l-2-1v4l2-1c3 2 4 1 6-1-2-2-4-3-6-1z"/></svg><span>Classic</span></button><button type="button" class="tw-button" data-theme-pick="glitter" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 2c0 6 1 7 7 7-6 0-7 2-7 7 0-5-2-7-7-7 5 0 7-1 7-7z M19 14v7m-3-3h6"/></svg><span>Glitter Mode</span></button><button type="button" class="tw-button" data-theme-pick="kitty" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 11 4 7v8l7-3m2-1 7-4v8l-7-3m0 0a1 1 0 1 0-2 0 1 1 0 1 0 2 0z M8 18h8"/></svg><span>Hello Kitty</span></button><button type="button" class="tw-button" data-theme-pick="kitten" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10V4l5 4c3-1 5-1 8 0l5-4v8c0 6-4 8-9 8s-9-2-9-8z M8 13h.1m8 0h.1m-5 3 1 1 1-1"/></svg><span>Cute Kitten</span></button><button type="button" class="tw-button" id="twinEmpty"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16m-14 0 1 14h10l1-14M9 6V3h6v3m-5 4v6m4-6v6"/></svg><span>Clear tank</span></button><button type="button" class="tw-button" id="twinStarter"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11a8 8 0 1 1 1 6 M4 5v6h6"/></svg><span>Reset tank</span></button></div></div>
 </dialog>
-<div id="view" aria-label="3D aquarium"></div><div id="startup" role="status">Opening the aquarium…</div><header><b>LIVING GLASS</b> · 0.9.4 · Aquarium Studio<br><small>Drag to orbit · Scroll to zoom · Shift-drag to pan · T for TV</small></header><div id="profile" style="display:none;padding:8px;background:#102f35;border-radius:8px"></div><nav id="quick"><button id="quickHome" title="Main menu (H)">Home</button><button id="tvStart" hidden>TV mode</button><button id="lofiToggle" aria-pressed="false" title="Toggle the Lo-Fi aquarium">Lo-Fi</button><button id="lofiEQ" hidden aria-label="Lo-Fi equalizer" aria-pressed="false" title="Make the neon school move to the Lo-Fi soundtrack">EQ</button><button id="quickFeed">Feed</button><button id="quickReset" title="Center the aquarium (R)">Center view</button><button id="menuToggle" aria-expanded="false" aria-controls="drawer">Controls</button></nav><dialog id="worldHome" aria-labelledby="homeTitle">
+<div id="view" aria-label="3D aquarium"></div><div id="startup" role="status">Opening the aquarium…</div><header><b>LIVING GLASS</b> · 0.9.6 · Aquarium Studio<br><small>Drag to orbit · Scroll to zoom · Shift-drag to pan · T for TV</small></header><div id="profile" style="display:none;padding:8px;background:#102f35;border-radius:8px"></div><nav id="quick"><button id="quickHome" title="Main menu (H)">Home</button><button id="tvStart" hidden>TV mode</button><button id="lofiToggle" aria-pressed="false" title="Toggle the Lo-Fi aquarium">Lo-Fi</button><button id="lofiEQ" hidden aria-label="Lo-Fi equalizer" aria-pressed="false" title="Make the neon school move to the Lo-Fi soundtrack">EQ</button><button id="quickFeed">Feed</button><button id="quickReset" title="Center the aquarium (R)">Center view</button><button id="menuToggle" aria-expanded="false" aria-controls="drawer">Controls</button></nav><dialog id="worldHome" aria-labelledby="homeTitle">
  <div class="home-top"><span>LIVING GLASS <i>·</i> AQUARIUM STUDIO</span><button id="homeClose" aria-label="Close main menu">Close ✕</button></div>
  <h1 id="homeTitle">Choose your aquarium</h1>
  <p class="home-intro">Jump into a stocked world, mix your own look, or pick up where you left off.</p>
@@ -1540,6 +1590,351 @@ window.livingTwin3D=(()=>{
   shaderNear.set(sx,sy,-.5).unproject(C);shaderFar.set(sx,sy,.5).unproject(C);
   return target.copy(shaderNear).lerp(shaderFar,(z-shaderNear.z)/(shaderFar.z-shaderNear.z))
  }
+ // Miniature city set: built geometry, designed to survive unlimited rebuilds.
+ const city=new T.Group();tank3.add(city);
+ const familiar=new T.Group();tank3.add(familiar);
+ const stone1=surface(0x898072,{...getWorldMaps('moss'),roughness:.87});
+ const stone2=surface(0xa39482,{...getWorldMaps('moss'),roughness:.79});
+ const soot=surface(0x4d554f,{...getWorldMaps('moss'),roughness:.93});
+ const algae=surface(0x696d55,{...getWorldMaps('moss'),roughness:.96});
+ const sandstone=surface(0xb29b83,{...getWorldMaps('river'),roughness:.81});
+ const bronze=surface(0x8a7060,{metalness:.53,roughness:.58});
+ const board=surface(0x57443a,{...getWorldMaps('wood'),roughness:.76});
+ const wetBlack=surface(0x26322f,{metalness:.13,roughness:.42});
+ const cream=new T.MeshPhysicalMaterial({color:0xf3ead9,roughness:.26,clearcoat:.72,clearcoatRoughness:.14});
+ const porcelain=new T.MeshPhysicalMaterial({color:0xe8bfb1,roughness:.28,clearcoat:.60,clearcoatRoughness:.15});
+ const quartz=new T.MeshPhysicalMaterial({color:0x9898cc,roughness:.32,clearcoat:.62,metalness:.18,flatShading:true});
+ const redCeramic=new T.MeshPhysicalMaterial({color:0xb82c52,roughness:.29,clearcoat:.65,clearcoatRoughness:.11});
+ const blackCeramic=new T.MeshPhysicalMaterial({color:0x1c2122,roughness:.19,clearcoat:.8});
+ const goldCeramic=new T.MeshPhysicalMaterial({color:0xd2a46c,roughness:.35,clearcoat:.62});
+ const archRock=new T.IcosahedronGeometry(1,2);const arPos=archRock.attributes.position;
+ for(let i=0;i<arPos.count;i++){
+  const x=arPos.getX(i),y=arPos.getY(i),z=arPos.getZ(i),m=1+.13*Math.sin(x*7+y*6)*Math.cos(z*8-x*3)+.08*Math.sin(y*15+z*12);
+  arPos.setXYZ(i,x*m,Math.max(-.72,y*m),z*m)
+ }
+ archRock.computeVertexNormals();
+ const bevelRect=new T.Shape();
+ [[-.46,-.5],[.46,-.5],[.5,-.46],[.5,.46],[.46,.5],[-.46,.5],[-.5,.46],[-.5,-.46]].forEach(([x,y],i)=>i?bevelRect.lineTo(x,y):bevelRect.moveTo(x,y));
+ bevelRect.closePath();
+ const masonry=new T.ExtrudeGeometry(bevelRect,{depth:.91,bevelEnabled:true,bevelSegments:1,bevelSize:.026,bevelThickness:.031,steps:1,curveSegments:1});masonry.translate(0,0,-.455);masonry.computeVertexNormals();
+ const columns=new T.CylinderGeometry(.088,.108,1,12,1,false);
+ const windowQuad=new T.PlaneGeometry(1,1);
+ const glassHole=new T.MeshPhysicalMaterial({color:0x142d30,metalness:.14,roughness:.19,clearcoat:.43});
+ const shadowMat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{},vertexShader:`
+ varying vec2 at;void main(){at=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
+ `,fragmentShader:`varying vec2 at;void main(){float a=max(0.,1.-2.*length(at-.5));gl_FragColor=vec4(.038,.048,.041,pow(a,1.2)*.62);}`});
+ const shadowGeo=new T.PlaneGeometry(1,1);shadowGeo.rotateX(-Math.PI/2);
+ function stain(parent,x,z,spread,depth=spread){const m=obj(shadowGeo,shadowMat,parent,x,.050,z,spread,1,depth);m.renderOrder=1;}
+ const chunks=[], piles=[], caves=[], sources=[];
+ let cityMode='',cityTheme='',quakeStart=0,quakeQueued=false,cityAspect=0,cityFloor=0;
+ const portalScratch=new T.Vector3(), rubblePool=[];
+ const rubbleMesh=new T.InstancedMesh(archRock,surface(0xffffff,{...getWorldMaps('moss'),vertexColors:false,roughness:.92}),110);
+ rubbleMesh.frustumCulled=false;city.add(rubbleMesh);
+ function arch(parent,x,y,z,radius,depth,scale=1,finish=stone1){
+  const g=new T.Group();g.position.set(x,y,z);parent.add(g);g.scale.setScalar(scale);
+  const base=.20*radius/.61;
+  for(const d of [-1,1]){
+   for(let n=0;n<3;n++)obj(masonry,n%2?stone2:finish,g,d*(radius+.09),base*(n+.47),0,.24,base*.93,depth);
+   obj(masonry,soot,g,d*(radius+.09),.041,0,.31,.088,depth*1.08);
+  }
+  const spring=base*2.73;
+  for(let j=0;j<13;j++){
+   const a=(j+.5)*Math.PI/13;
+   const o=obj(masonry,j===6?sandstone:(j%3===0?stone2:finish),g,Math.cos(a)*(radius+.04),spring+Math.sin(a)*(radius+.04),0,.25,.19,depth);
+   o.rotation.z=a-Math.PI/2;
+  }
+  return {g,opening:spring+radius};
+ }
+ const rays=new T.MeshPhysicalMaterial({color:0xaad7d2,transparent:true,opacity:.12,roughness:.33,depthWrite:false});
+ function windowFront(parent,x,y,z,wide,high,finish){
+  obj(windowQuad,glassHole,parent,x,y,z,wide,high,1);
+  for(const side of [-1,1])obj(masonry,finish,parent,x+side*wide*.53,y,z+.023,.05,high*1.07,.064);
+  obj(masonry,sandstone,parent,x,y-high*.55,z+.037,wide*1.22,.07,.10);
+  obj(masonry,finish,parent,x,y+high*.56,z+.021,wide*1.12,.043,.081);
+  obj(masonry,bronze,parent,x,y,z+.020,.017,high,.026);
+ }
+ function building(x,z,plan,theme,collapsed){
+  const main=new T.Group();city.add(main);main.position.set(x,0,z);
+  const W=plan[0],H=plan[1],D=plan[2],floors=plan[3];const front=theme==='kitty'?porcelain:theme==='kitten'?sandstone:stone2;
+  stain(main,0,0,W*2.3,D*2.2);
+  obj(masonry,soot,main,0,.10,0,W*1.19,.19,D*1.19);
+  if(collapsed){obj(masonry,soot,main,0,.23,0,W*.85,.12,D*.56).rotation.z=.11;return;}
+  for(let j=0;j<floors;j++){
+   const g=new T.Group(),l=H/floors;g.position.set(0,.24+l*(j+.5),0);main.add(g);
+   const tier=j===floors-1&&floors>2?.89:1;
+   obj(masonry,j%2?front:stone1,g,0,0,0,W*tier,l*.95,D*tier);
+   obj(masonry,soot,g,0,l*.413,0,W*1.045*tier,.061,D*1.054*tier);
+   obj(masonry,sandstone,g,0,-l*.439,D*tier*.475,W*1.038*tier,.043,.10);
+   if(!j){
+    const ww=W*.22;
+    for(const s of [-1,1]){
+     obj(columns,front,g,s*W*.39,0,D*.49,1,l*.94,1);
+     windowFront(g,s*W*.23,0,D*.505,ww,l*.55,front);
+    }
+   }else {
+    for(let q=-1;q<=1;q++)windowFront(g,q*W*.281,0,D*tier*.503,W*.115,l*.59,front);
+   }
+   // Each visible storey is a physics chunk during a quake.
+   chunks.push({g,oy:g.position.y,ox:g.position.x,oz:g.position.z,i:chunks.length,
+    s:gravelSeed(14,chunks.length),delay:gravelSeed(4,x+chunks.length*2)*.75+(floors-j)*.11,vy:0,vx:0,vz:0,j});
+  }
+  const roof=new T.Group();main.add(roof);roof.position.y=.27+H;
+  obj(masonry,soot,roof,0,0,0,W*1.04,.092,D*1.03);
+  if(floors>=3){
+   obj(masonry,front,roof,0,.12,-.12,W*.62,.22,D*.63);
+   obj(cone,theme==='kitty'?redCeramic:bronze,roof,0,.32,-.12,W*.55,.36,D*.50);
+   obj(columns,bronze,roof,0,.56,-.12,.47,.21,.47);
+  }else{
+   for(const d of [-1,1])obj(masonry,front,roof,0,.066,d*D*.45,W*.98,.14,.11);
+  }
+  chunks.push({g:roof,oy:roof.position.y,ox:0,oz:0,i:chunks.length,s:gravelSeed(12,chunks.length),delay:.08+gravelSeed(24,chunks.length)*.52,vy:0,vx:0,vz:0,j:2});
+ }
+ function generateRubble(center,r,seed,archSafe=false){
+  const [cx,z]=center;
+  for(let j=0;j<23;j++){
+   let a=gravelSeed(seed,j)*TAU3(),rr=gravelSeed(5,j)*r,x=cx+Math.cos(a)*rr,d=z+Math.sin(a)*rr*.61;
+   if(archSafe&&Math.abs(x-cx)<.49&&d>z-.55)continue;
+   const scale=.065+Math.pow(gravelSeed(13,j),1.9)*.28;
+   rubblePool.push({x,z:d,y:scale*.70,scale,rot:gravelSeed(12,j)*8,k:(j%7)*.021,delay:.4+gravelSeed(seed+3,j)*1.76})
+  }
+ }
+ function renderRubble(t){
+  let n=0;
+  for(const q of rubblePool){
+   if(t<q.delay)continue;
+   if(n>=110)break;
+   om.position.set(q.x,q.y,q.z);om.rotation.set(q.rot*.24,q.rot,q.rot*.64);
+   om.scale.set(q.scale*1.54,q.scale*.80,q.scale);om.updateMatrix();rubbleMesh.setMatrixAt(n,om.matrix);
+   mathColor.setHSL(.085+q.k,.115,.37+.038*(n%5));rubbleMesh.setColorAt(n++,mathColor);
+  }
+  rubbleMesh.count=n;rubbleMesh.instanceMatrix.needsUpdate=true;if(rubbleMesh.instanceColor)rubbleMesh.instanceColor.needsUpdate=true;
+ }
+ function cavern(x,z,s){
+  const g=new T.Group();city.add(g);g.position.set(x,0,z);g.scale.setScalar(s);stain(g,0,0,2.8,2.3);
+  arch(g,0,0,.67,.47,1.75,1,soot);
+  for(let i=0;i<9;i++){
+   const a=(i+.25)*Math.PI/9;
+   const px=Math.cos(a)*.82,pY=.315+Math.sin(a)*.97;
+   const o=obj(archRock,i%2?algae:stone1,g,px,pY,-.03,.28+gravelSeed(1,i)*.2,.28+gravelSeed(7,i)*.16,.58+gravelSeed(10,i)*.30);
+   o.rotation.set(i*.49,i*.78,i*.53);
+  }
+  for(let i=0;i<8;i++){
+   const px=(i%2?1:-1)*(.82+gravelSeed(8,i)*.57);
+   obj(archRock,i%3?stone1:algae,g,px,.22+gravelSeed(9,i)*.15,-.36+gravelSeed(10,i)*.72,.26+gravelSeed(11,i)*.25,.22,.28).rotation.y=i*.51
+  }
+  caves.push({x,z,y:.58*s});return g
+ }
+ function resinKitty(scale=1){
+  const g=new T.Group();g.scale.setScalar(scale);
+  const c=(m,x,y,z,a,b,d)=>obj(orb,m,g,x,y,z,a,b,d);
+  // Handmade glazed ornament, not a screen graphic.
+  c(redCeramic,0,.51,0,.39,.45,.27);c(cream,0,1.03,.025,.57,.39,.36);
+  for(const d of [-1,1]){
+   let ear=c(cream,d*.353,1.318,.035,.205,.22,.18);ear.rotation.z=d*-.53;
+   c(cream,d*.34,.51,.017,.145,.21,.15).rotation.z=d*.48;
+   c(cream,d*.22,.15,.075,.22,.14,.22);
+   c(blackCeramic,d*.194,1.00,.343,.044,.066,.028);
+   for(let i=0;i<3;i++){const whisk=c(blackCeramic,d*(.385+i*.016),.949+.074*i,.287-.013*i,.135,.012,.015);whisk.rotation.z=d*(i-1)*.14}
+  }
+  c(goldCeramic,0,.936,.374,.058,.042,.024);
+  for(const d of [-1,1])c(redCeramic,.333+d*.143,1.313,.281,.169,.12,.075).rotation.z=d*.35;
+  c(porcelain,.333,1.313,.337,.078,.081,.06);
+  c(porcelain,.032,.56,.268,.092,.077,.04);
+  obj(archRock,sandstone,g,0,.058,0,.64,.093,.39);return g
+ }
+ function kittenFigure(){
+  const g=new T.Group(),shape=(m,x,y,z,a,b,c)=>obj(orb,m,g,x,y,z,a,b,c);
+  const bronzeFur=new T.MeshPhysicalMaterial({color:0xcd9a6c,roughness:.31,clearcoat:.53,bumpMap:stoneTex,bumpScale:.028});
+  shape(bronzeFur,0,.43,0,.36,.42,.29);shape(cream,0,.45,.235,.203,.27,.105);
+  shape(bronzeFur,0,.85,.028,.337,.286,.28);
+  for(const d of [-1,1]){
+   const ear=obj(cone,bronzeFur,g,d*.195,1.112,.018,.205,.39,.203);ear.rotation.z=d*-.22;
+   const inside=obj(cone,porcelain,g,d*.204,1.110,.14,.098,.243,.088);inside.rotation.z=d*-.22;
+   shape(cream,d*.134,.146,.189,.088,.24,.11);
+   shape(bronzeFur,d*.256,.122,.07,.116,.094,.171);
+   shape(cream,d*.069,.78,.263,.094,.065,.055);
+   shape(goldCeramic,d*.124,.88,.271,.072,.049,.034);
+   shape(blackCeramic,d*.125,.882,.30,.024,.041,.019);
+   for(let n=0;n<3;n++){const sw=shape(soot,d*(.204+n*.015),.761+n*.036,.231,.113,.011,.016);sw.rotation.z=d*(n-1)*.15}
+  }
+  shape(porcelain,0,.814,.311,.037,.024,.022);
+  const curve=new T.CatmullRomCurve3([[.22,.27,-.20],[.48,.20,-.24],[.62,.32,-.16],[.67,.62,-.04],[.61,.78,-.02]].map(v=>new T.Vector3(...v)));
+  // Lazy cache: this tail geometry is reused across theme switches.
+  const tailGeo=kittenFigure.tail||(kittenFigure.tail=new T.TubeGeometry(curve,18,.062,8,false));obj(tailGeo,bronzeFur,g);
+  return g
+ }
+ const themeObjects={};
+ function modelGroups(){
+  if(Object.keys(themeObjects).length)return;
+  for(const k of ['kitty','kitten','glitter']){
+   const g=new T.Group();familiar.add(g);themeObjects[k]=g;
+   if(k==='kitty'){
+    const f=resinKitty(.91);f.position.set(-1.84,.0,.65);f.rotation.y=.22;g.add(f);
+    const q=resinKitty(.64);q.position.set(1.65,.015,-.40);q.rotation.y=-.31;g.add(q);
+    for(const d of [-1,1]){
+     const little=resinKitty(.35);little.rotation.y=d*.35;little.position.set(d*.72,0,1.18);g.add(little);
+     const path=new T.Group();g.add(path);path.position.set(d*1.49,0,1.08);
+     for(let j=0;j<7;j++)obj(archRock,j%2?porcelain:cream,path,d*.104*j,.044,Math.sin(j*.55)*.28,.18,.09,.16)
+    }
+    const door=arch(g,2.60,0,-1.05,.38,.90,.67,porcelain);door.g.rotation.y=-.12;
+   }else if(k==='kitten'){
+    for(let i=0;i<3;i++){const a=kittenFigure();a.position.set([-1.45,1.57,.51][i],0,[.65,-.3,1.1][i]);a.scale.setScalar([1,.72,.53][i]);a.rotation.y=[.32,-.5,.19][i];g.add(a)}
+    const tunnel=arch(g,2.24,0,-.62,.54,1.24,.84,sandstone);tunnel.g.rotation.y=-.19;
+   }else {
+    for(let j=0;j<5;j++){
+     const cluster=new T.Group();g.add(cluster);cluster.position.set((j-2)*1.06,0,.53-gravelSeed(3,j)*1.6);
+     obj(archRock,soot,cluster,0,.13,0,.45,.23,.38);
+     for(let q=0;q<7;q++){
+      const angle=q*2.39,h=.26+gravelSeed(12+j,q)*.61;
+      const crystal=new T.Group();cluster.add(crystal);crystal.position.set(Math.cos(angle)*.22,.10,Math.sin(angle)*.18);crystal.rotation.x=Math.sin(angle)*.30;crystal.rotation.z=Math.cos(angle)*.34;
+      obj(prism,quartz,crystal,0,h*.5,0,.102,h,.10);obj(cone,quartz,crystal,0,h+.09,0,.111,.18,.106)
+     }
+    }
+   }
+   batchPieces(g);
+  }
+ }
+ function layoutModel(theme){
+  modelGroups();for(const [k,g] of Object.entries(themeObjects))g.visible=k===theme;
+  familiar.position.y=Yfloor;familiar.scale.setScalar(clamp(left/3.55,.57,1.14));familiar.position.z=.06
+ }
+ const batchT=new T.Matrix4(),batchInv=new T.Matrix4();
+ function batchPieces(g,ignore=null){
+  g.updateWorldMatrix(true,true);batchInv.copy(g.matrixWorld).invert();
+  const groups=new Map();
+  g.traverse(o=>{
+   if(!o.isMesh||o.isInstancedMesh||o===ignore||o.material?.transparent||!o.visible)return;
+   const key=o.geometry.id+'/'+o.material.id;
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(o);
+  });
+  for(const list of groups.values()){
+   if(list.length<2)continue;
+   const {geometry,material}=list[0],m=new T.InstancedMesh(geometry,material,list.length);
+   m.userData.cityBatch=true;
+   for(let i=0;i<list.length;i++){const o=list[i];m.setMatrixAt(i,batchT.multiplyMatrices(batchInv,o.matrixWorld));o.visible=false}
+   m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere();g.add(m)
+  }
+ }
+ const collapseGlow=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{value:{value:0}},vertexShader:`
+ varying vec2 uv0;void main(){uv0=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
+ `,fragmentShader:`
+ varying vec2 uv0;uniform float value;void main(){float d=length(uv0-.5)*2.; float line=exp(-pow((d-.72)*29.,2.));
+ gl_FragColor=vec4(.70,.57,.36,line*(1.-value)*.37);
+ }`});
+ const sRing=obj(shadowGeo,collapseGlow,fx);sRing.visible=false;
+ const plumeGeo=new T.BufferGeometry(),plumePos=new Float32Array(240*3),plumeColors=new Float32Array(240*3);
+ plumeGeo.setAttribute('position',new T.BufferAttribute(plumePos,3).setUsage(T.DynamicDrawUsage));
+ plumeGeo.setAttribute('color',new T.BufferAttribute(plumeColors,3).setUsage(T.DynamicDrawUsage));
+ const plume=new T.Points(plumeGeo,new T.PointsMaterial({vertexColors:true,size:3.5,sizeAttenuation:false,transparent:true,opacity:.5,depthWrite:false}));
+ plume.frustumCulled=false;fx.add(plume);plume.visible=false;
+ function disasterVisual(d,now,reduced){
+  const remain=d?Math.max(0,d.end-now):0, p=d?1-remain/(d.k==='meteor'?5500:5900):0;
+  sRing.visible=!!(d&&(d.k==='quake'||d.k==='wave')&&!reduced);
+  if(sRing.visible){
+   const cycle=(p*(d.k==='quake'?2.4:2.0))%1;
+   sRing.scale.set(.70+cycle*6.5,1,.65+cycle*4.1);
+   sRing.position.set(d.k==='wave'?Math.sin(now*.002)*left*.8:0,Yfloor+.081,-.24);
+   collapseGlow.uniforms.value.value=cycle;
+  }
+  plume.visible=!!d&&!reduced;
+  if(!plume.visible)return;
+  const meteor=d.k==='meteor',wave=d.k==='wave';
+  const count=meteor?144:wave?160:230;plume.material.size=meteor?3.0:wave?2.3:2.0;
+  plume.material.opacity=.46-.24*p;
+  for(let i=0;i<count;i++){
+   const f=gravelSeed(8,i),u=((now*.00062*(.6+f)+gravelSeed(7,i))%1), j=Math.floor(i/30);
+   if(meteor){
+    plumePos[i*3]=(gravelSeed(2,j)*2-1)*left+u*(.91+f*.25)+Math.sin(i)*.046;
+    plumePos[i*3+1]=2.8-u*5.2+(i%30)*.028;
+    plumePos[i*3+2]=-.65+gravelSeed(6,j)*1.7+Math.sin(i*.24)*.07;
+    mathColor.setHSL(.064+(j%3)*.04,.75,.53+f*.17);
+   }else{
+    const ang=gravelSeed(3,i)*TAU3()+p*1.10;
+    plumePos[i*3]=(wave?Math.sin(now*.003)*left*.67:0)+Math.cos(ang)*left*.67*u;
+    plumePos[i*3+1]=Yfloor+.11+Math.sin(Math.PI*u)*(.38+f*(wave?1.85:1.48))+p*.12;
+    plumePos[i*3+2]=-.62+Math.sin(ang)*u*2.1;
+    mathColor.setHSL(wave?.48:.092,wave?.43:.22,.43+f*.16)
+   }
+   plumeColors.set([mathColor.r,mathColor.g,mathColor.b],i*3)
+  }
+  plumeGeo.setDrawRange(0,count);plumeGeo.getAttribute('position').needsUpdate=true;plumeGeo.getAttribute('color').needsUpdate=true;
+ }
+ function buildCity(condition,theme,animate=false){
+  for(const g of city.children.slice())if(g!==rubbleMesh){city.remove(g);if(g.userData.cityBatch)g.dispose()}
+  chunks.length=0;piles.length=0;caves.length=0;rubblePool.length=0;cityMode=condition;cityTheme=theme;cityAspect=left;cityFloor=Yfloor;
+  city.position.y=Yfloor;city.scale.setScalar(1);city.visible=condition!=='off';
+  if(condition==='off'){rubbleMesh.count=0;return}
+  const c=clamp(left*.34,.56,1.42), scale=clamp(left/3.45,.58,1.0);
+  const configs=[
+   [-c*1.7,-1.72,[.92*scale,1.80*scale,.53*scale,3]],[-c*.73,-2.53,[.94*scale,2.16*scale,.77*scale,4]],
+   [c*.74,-2.38,[.92*scale,1.51*scale,.71*scale,3]],[c*1.76,-1.53,[1.03*scale,2.50*scale,.79*scale,4]]
+  ];
+  for(const [x,z,p] of configs){building(x,z,p,theme,condition==='rubble');generateRubble([x,z],.87*scale,Math.floor((x+5)*14))}
+  const bridge=new T.Group();city.add(bridge);bridge.position.set(0,0,-.90);stain(bridge,0,0,4.0,2.8);
+  arch(bridge,0,0,0,.63,1.32,scale,stone1);
+  for (const d of [-1,1]){
+   arch(bridge,d*1.27*scale,0,-.08,.42,1.17,scale,stone1);
+   obj(masonry,stone2,bridge,d*1.79*scale,.53*scale,-.11,.34*scale,1.05*scale,.91);
+  }
+  if(condition==='intact'){
+   const roof=new T.Group();roof.position.set(0,1.27*scale,-.02);bridge.add(roof);
+   obj(masonry,stone2,roof,0,0,0,3.8*scale,.13,.9);
+   for(const z of [-.43,.43]){
+    obj(masonry,bronze,roof,0,.29,z,3.74*scale,.044,.064);
+    for(let n=0;n<13;n++)obj(masonry,stone2,roof,(n-6)*.30*scale,.14,z,.066,.31,.066)
+   }
+   chunks.push({g:roof,oy:roof.position.y,ox:0,oz:-.02,i:chunks.length,s:.42,delay:.59,vy:0,vx:0,vz:0,j:1});
+   caves.push({x:0,z:-.9,y:.42*scale});
+   for(const d of [-1,1]){const stone=obj(archRock,algae,city,d*2.48*scale,.16,.04,.58,.25,.44);stone.rotation.y=d}
+   renderRubble(-1);
+  }else {
+   cavern(-c*.72,-.24,scale);cavern(c*1.25,-.44,scale*.87);
+   generateRubble([-c*.72,-.24],1.25*scale,38,true);generateRubble([c*1.25,-.44],1.1*scale,65,true);
+   renderRubble(Infinity)
+  }
+  if(!animate)batchPieces(city,rubbleMesh);
+ }
+ function runCity(condition,theme,now,disaster){
+  const quake=disaster?.k==='quake'&&condition!=='off';
+  if(quake&&!quakeQueued){
+   quakeQueued=true;quakeStart=now;buildCity('intact',theme,true);
+  }
+  if(quake){
+   let t=(now-quakeStart)/1000;
+   if(t<2.85){
+    for(const rec of chunks){
+     const g=rec.g,fall=Math.max(0,t-rec.delay),bounce=Math.exp(-fall*1.85)*Math.abs(Math.sin(fall*8));
+     const end=.075+rec.s*.28;
+     g.position.y=fall?Math.max(end,rec.oy-3.6*fall*fall)+.14*bounce:rec.oy+Math.sin(t*55+rec.i)*.025;
+     g.position.x=rec.ox+(rec.s-.45)*Math.min(1.27,fall*1.30);
+     g.position.z=rec.oz+Math.min(.78,fall*.56);
+     g.rotation.set(Math.min(1.42,fall*(.7+rec.s)),(rec.s-.45)*Math.min(fall*2.5,1.3),Math.sin(rec.i)*Math.min(fall,.85));
+     if(fall>1.15)g.visible=fall<1.95+rec.s*.4;
+    }
+    renderRubble(t)
+   }else if(cityMode!=='rubble'){buildCity('rubble',theme);}
+  }else{
+   quakeQueued=false;
+   if(cityMode!==condition||cityTheme!==theme||Math.abs(cityAspect-left)>.002||cityFloor!==Yfloor)buildCity(condition,theme)
+  }
+ }
+ function guideCave(f,v,w,h,now){
+  if(!caves.length||f.k!=='fish'||f.guideBlock||effect3D||f.i%4!==1)return false;
+  const p=caves[Math.floor(f.i*.3)%caves.length],phase=(now*.00016+f.i*.135)%1;
+  if(phase>.53)return false;
+  const g=v.g, u=phase/.53, angle=Math.PI*2*u;
+  const radius=clamp(left*.26,.6,1.7);
+  const targetX=p.x+Math.cos(angle)*radius, targetZ=p.z+Math.sin(angle)*1.74+.12;
+  const strength=Math.min(1,phase/.07,(.53-phase)/.07);
+  g.position.lerp(portalScratch.set(targetX,Yfloor+p.y+Math.sin(angle*2)*.06,targetZ),strength);
+  g.rotation.y=angle+1.62;
+  portalScratch.copy(g.position);portalScratch.project(C);
+  f.realX=(portalScratch.x*.5+.5)*w;f.realY=(.5-portalScratch.y*.5)*h;
+  return true
+ }
+ let effect3D=null;
+
  function layout(w,h){
   width=w;height=h;aspect=w/h;hView=7.2;
   left=hView*.5*aspect;C.left=-left;C.right=left;C.top=hView*.5;C.bottom=-hView*.5;C.updateProjectionMatrix();
@@ -1625,9 +2020,9 @@ window.livingTwin3D=(()=>{
  }
  function frame(o){
   if(!active)return false;
-  const {w,h,now,fish,props,theme,grains,dirty,bubbles,pellets,effect,disaster,reduced}=o;
+  const {w,h,now,fish,props,theme,city:cityState,grains,dirty,bubbles,pellets,effect,disaster,reduced}=o;
   if(width!==w||height!==h){r.setPixelRatio(Math.min(devicePixelRatio||1,1.15));r.setSize(w,h,false);layout(w,h)}
-  applyTheme(theme);
+  applyTheme(theme);layoutModel(theme);runCity(cityState,theme,now,disaster);disasterVisual(disaster,now,reduced);effect3D=effect;
   const time=now*.001;bg.uniforms.time.value=reduced?0:time;glass.uniforms.uTime.value=reduced?0:time;
   root.rotation.z=disaster?.k==='quake'&&!reduced?Math.sin(now*.052)*.009:disaster?.k==='wave'&&!reduced?Math.sin(time*5)*.007:0;
   const night=effect?.k==='night',disco=effect?.k==='disco';
@@ -1642,7 +2037,7 @@ window.livingTwin3D=(()=>{
    const a=v.g,aZ=-1.32+gravelSeed(9,f.i)*2.22+Math.sin(f.phase*.43+f.i)*.23;
    screenAt(f.x,f.y,aZ,a.position);
    const m=f.s*(effect?.k==='giant'?1.65:1)*(f.k==='shark'?1.27:.86+.17*gravelSeed(7,f.i));a.scale.setScalar(m);
-   a.visible=true;
+   a.visible=true;f.realX=f.x;f.realY=f.y;
    if(f.k==='jelly'){
     a.rotation.y=time*(f.face*.32)+f.i;
     v.bell.scale.y=.24+.041*Math.sin(f.phase*1.4);
@@ -1656,6 +2051,7 @@ window.livingTwin3D=(()=>{
     if(v.flex){v.flex.value.set(.19*bend*moving,Math.sin(f.phase*1.32-.7)*.31*moving-.19*bend*moving);
      v.fins.forEach((p,j)=>p.rotation.y=(j?1:-1)*(.40+Math.sin(f.phase*1.77)*.20));
      v.dorsal.rotation.x=bend*.11;v.anal.rotation.x=bend*.09}
+    guideCave(f,v,w,h,now);
    }
   }
   for(let j=0;j<props.length;j++){
@@ -1685,7 +2081,7 @@ window.livingTwin3D=(()=>{
   for(let i=0;i<ds;i++){
    const x=(gravelSeed(3,i)*2-1)*left;
    const y=Yfloor+.15+(hView-.52)*((gravelSeed(7,i)+(reduced?0:time*.022*(.5+gravelSeed(11,i))))%1);
-   dustXYZ[i*3]=x+(reduced?0:Math.sin(time*.83+i)*.083);dustXYZ[i*3+1]=y;dustXYZ[i*3+2]=-2.65+gravelSeed(13,i)*4.7;
+   dustXYZ[i*3]=x+(reduced?0:Math.sin(time*.83+i)*.083)+(disaster?.k==='quake'&&!reduced?Math.sin(time*4+i)*.15:0);dustXYZ[i*3+1]=disaster?.k==='quake'&&i%2===0?Yfloor+(y-Yfloor)*.62:y;dustXYZ[i*3+2]=-2.65+gravelSeed(13,i)*4.7;
   }
   dustGeo.setDrawRange(0,ds);dustGeo.getAttribute('position').needsUpdate=true;
   const shadow=r.shadowMap.enabled;r.shadowMap.enabled=false;
@@ -1866,8 +2262,7 @@ const mid=(n,i)=>((Math.sin(i*72.928+n*2.91)*23167.873)%1+1)%1;
 const message=s=>{$('twinHint').textContent=s};
 function ellipse(g,x,y,rx,ry,color){g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.fillStyle=color;g.fill()}
 const KINDS=['fish','shark','jelly'], DECORS=['castle','coral','gem','chest'];
-const setIds=['twinAddTray','twinChaosTray','twinResetTray','twinThemesTray'];
-const defaultFish=()=>Array.from({length:12},(_,i)=>({i,k:'fish'}));
+const defaultFish=()=>Array.from({length:12},(_,i)=>({i,k:'fish',school:Math.floor(i/6)}));
 const storeKey=i=>'living-glass-sandbox-v1-'+i;
 const history=[[],[]];
 function readSandbox(i){
@@ -1875,13 +2270,13 @@ function readSandbox(i){
   const d=JSON.parse(localStorage.getItem(storeKey(i)));
   if(d&&Array.isArray(d.stock)&&Array.isArray(d.props)){
    const seen=new Set(),stock=d.stock.slice(0,64).filter(o=>o&&Number.isSafeInteger(o.i)&&o.i>=0&&KINDS.includes(o.k)&&!seen.has(o.i)&&seen.add(o.i));
-   return {stock,theme:['classic','glitter','kitty','kitten'].includes(d.theme)?d.theme:'classic',sand:typeof d.sand==='string'?d.sand:'',props:d.props.slice(0,36).filter(o=>o&&DECORS.includes(o.k)&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&o.x>=0&&o.x<=1&&o.y>=0&&o.y<=1)};
+   return {stock,city:['intact','rubble','off'].includes(d.city)?d.city:'intact',theme:['classic','glitter','kitty','kitten'].includes(d.theme)?d.theme:'classic',sand:typeof d.sand==='string'?d.sand:'',props:d.props.slice(0,36).filter(o=>o&&DECORS.includes(o.k)&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&o.x>=0&&o.x<=1&&o.y>=0&&o.y<=1)};
   }
  }catch{}
- return {stock:defaultFish(),props:[],theme:'classic',sand:''};
+ return {stock:defaultFish(),props:[],city:'intact',theme:'classic',sand:''};
 }
 const sandboxes=[readSandbox(0),readSandbox(1)];
-let placement=null, effect=null, flash=[], tray=null;
+let placement=null, effect=null, flash=[];
 function sandbox(){return sandboxes[slot]}
 const label=k=>({fish:'fish',shark:'tiny shark',jelly:'jellyfish',castle:'castle',coral:'coral',gem:'crystals',chest:'treasure chest'}[k]||k);
 function saveSandbox(syncSand=true){
@@ -1893,36 +2288,82 @@ function remember(){
 }
 function undo(){
  const raw=history[slot].pop();
- clearPlacement();hideTray();
+ clearPlacement();
  if(!raw){message('Nothing to undo in this tank yet.');return}
  const d=JSON.parse(raw);sandboxes[slot]=d.s;profiles[slot]=d.names;saveSandbox(false);reset(slot);message('Undone!');twinSound.play('rewind');
 }
-function setTray(id){
- closeName();clearPlacement();const next=id===tray?null:id;hideTray();if(!next)return;
- tray=next;$(next).hidden=false;
- $('twinAdd').setAttribute('aria-expanded',String(next==='twinAddTray'));
- $('twinChaos').setAttribute('aria-expanded',String(next==='twinChaosTray'));
- $('twinReset').setAttribute('aria-expanded',String(next==='twinResetTray'));
- $('twinThemes').setAttribute('aria-expanded',String(next==='twinThemesTray'));
+function toolState(k){
+ placement=k;room.dataset.brush=k||'play';
+ room.querySelectorAll('[data-place],[data-sand],#twinErase,#twinPlay').forEach(b=>{
+  const key=b.dataset.place||b.dataset.sand||(b.id==='twinErase'?'erase':null);
+  b.setAttribute('aria-pressed',String(key===k));
+ });
 }
-function hideTray(){
- tray=null;setIds.forEach(id=>$(id).hidden=true);
- for(const id of ['twinAdd','twinChaos','twinReset','twinThemes'])$(id).setAttribute('aria-expanded','false');
-}
-function clearPlacement(){sandPaint=null;placement=null;$('twinDonePlacing').hidden=true}
+function clearPlacement(){sandPaint=null;toolState(null)}
 function choosePlace(k){
- hideTray();closeName();placement=k;$('twinDonePlacing').hidden=false;
- message(k==='erase'?'Tap fish or decorations to erase them.':'Tap the water to place '+label(k)+'. Keep tapping for more!');
+ clearPlacement();toolState(k);
+ message(k==='erase'?'Eraser is on. Tap any fish or decoration. Tap Play to stop.':'Tap the water to place '+label(k)+'. Keep tapping for more!');
+}
+function schoolId(st,k,i){
+ if(k!=='fish')return -1;
+ return Number.isSafeInteger(st.school)?st.school:(i<12?Math.floor(i/6):0)
+}
+function swipeWake(x1,y1,x2,y2){
+ const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);
+ if(len<4)return;
+ const now=performance.now(), UX=dx/len, UY=dy/len;
+ let scattered=0;
+ for(const f of fish){
+  const X=Number.isFinite(f.realX)?f.realX:f.x,Y=Number.isFinite(f.realY)?f.realY:f.y;
+  const p=clamp(((X-x1)*dx+(Y-y1)*dy)/(len*len),0,1);
+  const nx=X-(x1+p*dx),ny=Y-(y1+p*dy),distance=Math.hypot(nx,ny);
+  if(distance>Math.min(62,h*.24)||now-(f.lastScattered||-1e6)<530)continue;
+  const tug=clamp(1-distance/74,.18,1),sign=(nx*-UY+ny*UX)<0?-1:1;
+  f.lastScattered=now;f.flee=now+rng(1050,1620);
+  f.vx=UX*(115+len*2.3)*tug-UY*sign*rng(105,198)*tug+rng(-50,50);
+  f.vy=UY*(90+len*.95)*tug+UX*sign*rng(99,160)*tug+rng(-35,35);
+  f.face=f.vx>=0?1:-1;f.wave=.4;scattered++;if(scattered<4)pop(X,Y,3);
+ }
+ if(scattered){twinSound.play('whirl');if(scattered>1)message('Whoosh! The school scattered. Watch it regroup.');}
+}
+function schoolMap(now){
+ const map=new Map();
+ for(const f of fish){if(f.school<0||f.flee>now)continue;const list=map.get(f.school)||[];list.push(f);map.set(f.school,list)}
+ return map
+}
+function schoolAim(f,group,now,top,bottom,possible){
+ if(!group||group.length<2||f.flee>now)return possible;
+ if(possible&&pellets.length)return possible;
+ const index=group.indexOf(f), leader=group[0];
+ if(index<=0){
+  if(possible)return possible;
+  const time=now*.00032, a=time+f.school*2.241, cx=w*.50+w*.31*Math.sin(a), cy=(top+bottom)*.5+(bottom-top)*.23*Math.sin(a*1.21);
+  return {x:cx,y:cy};
+ }
+ const radius=Math.min(h,w)*.089;
+ const a=index*2.399, wx=leader.vx*.18+Math.cos(a)*radius*(.40+index*.05), wy=leader.vy*.18+Math.sin(a)*radius*(.26+index*.04);
+ let x=leader.x+wx,y=leader.y+wy;
+ for(const q of group){if(q===f)continue;const dx=f.x-q.x,dy=f.y-q.y,d=Math.hypot(dx,dy);if(d>1&&d<12){x+=dx*(12-d)*.127;y+=dy*(12-d)*.127}}
+ return {x:clamp(x,14,w-14),y:clamp(y,top,bottom)}
+}
+
+function refreshCityLabel(){
+ const el=$('twinCity');el.querySelector('span').textContent=sandbox().city==='intact'?'Rebuild city':sandbox().city==='rubble'?'Rebuild city':'Build city'
+}
+function rebuildCity(){
+ clearPlacement();remember();disaster=null;sandbox().city='intact';saveSandbox();refreshCityLabel();
+ twinSound.play('place');message('City built! Watch the fish explore under the bridge.');
 }
 function spawn(entry,x=w*rng(.13,.88),y=h*rng(.30,.73)){
- const j=entry.i;return {...entry,x,y,vx:(j%2?1:-1)*rng(25,54),vy:rng(-11,11),phase:rng(0,TAU),s:rng(.76,1.15),face:j%2?1:-1,wave:0,curious:j%6!==4}
+ const j=entry.i;return {...entry,school:schoolId(entry,entry.k,j),flee:0,x,y,vx:(j%2?1:-1)*rng(25,54),vy:rng(-11,11),phase:rng(0,TAU),s:rng(.76,1.15),face:j%2?1:-1,wave:0,curious:j%6!==4}
 }
 function addStock(k,n=1){
- const s=sandbox();n=Math.min(n,64-s.stock.length);
- if(!n){message('Tank is packed! Remove a fish with Eraser or reset.');return}
- remember();hideTray();
+ clearPlacement();const s=sandbox();n=Math.min(n,64-s.stock.length);
+ if(!n){message('Tank is packed! Try Eraser or Clear tank.');return}
+ remember();
  let next=0;const used=new Set([...s.stock.map(f=>f.i),...Object.keys(profiles[slot]).filter(k=>/^\d+$/.test(k)).map(Number)]);
- for(let j=0;j<n;j++){while(used.has(next))next++;const f={i:next++,k};s.stock.push(f);fish.push(spawn(f,w*rng(.40,.60),h*rng(.43,.62)))}
+ const group=n>1?Math.max(1,...s.stock.map(e=>schoolId(e,e.k,e.i)))+1:Math.max(0,...s.stock.map(e=>schoolId(e,e.k,e.i)));
+ for(let j=0;j<n;j++){while(used.has(next))next++;const f={i:next++,k,school:k==='fish'?group:-1};s.stock.push(f);fish.push(spawn(f,w*rng(.43,.56),h*rng(.43,.57)))}
  saveSandbox();twinSound.play(k==='shark'?'shark':k==='jelly'?'jelly':'add');pop(w*.5,h*.49,9);message(n>1?n+' new fish joined the school!':'Added a '+label(k)+'!');
 }
 function placeAt(x,y){
@@ -1938,15 +2379,15 @@ function placeAt(x,y){
  remember();s.props.push({k:placement,x:clamp(x/w,0,1),y:clamp(y/h,0,1)});saveSandbox();twinSound.play('place');pop(x,y,5);message(label(placement)+' placed! Tap again for another.');
 }
 function findFish(x,y){
- return fish.reduce((best,f)=>{const d=Math.hypot((x-f.x)*.82,(y-f.y)*1.2);const extra=f.k==='shark'?12:0;return d<best.d&&d<25+extra?{f,d}:best},{f:null,d:Infinity}).f
+ return fish.reduce((best,f)=>{const d=Math.hypot((x-(f.realX??f.x))*.82,(y-(f.realY??f.y))*1.2);const extra=f.k==='shark'?12:0;return d<best.d&&d<25+extra?{f,d}:best},{f:null,d:Infinity}).f
 }
 function resetTank(empty){
- remember();sandboxes[slot]={stock:empty?[]:defaultFish(),props:[],sand:"",theme:sandbox().theme||"classic"};profiles[slot]={};saveSandbox(false);reset(slot);
- twinSound.play('rewind');message(empty?'Blank tank! Tap Add stuff to make it yours.':'Fresh tank! The starter fish are back.');
+ remember();sandboxes[slot]={stock:empty?[]:defaultFish(),props:[],city:empty?'off':'intact',sand:"",theme:sandbox().theme||"classic"};profiles[slot]={};saveSandbox(false);reset(slot);
+ twinSound.play('rewind');message(empty?'Blank tank! Tap Fish or School to start over. Undo brings it back.':'Fresh tank! The starter fish are back. Undo brings back your build.');
 }
 const effectMessages={disco:'Fish disco! Watch them dance and change colors.',giant:'Giant fish! Even the tiny shark got bigger.',whirlpool:'Whirlpool! Watch everyone orbit the middle.',rainbow:'Rainbow rain!',night:'Lights out. Look for glowing fish!',normal:'Back to calm.'};
 function chaos(k){
- hideTray();flash=[];
+ clearPlacement();flash=[];
  twinSound.play(({disco:'disco',giant:'giant',whirlpool:'whirl',rainbow:'glitter',night:'pop',normal:'rewind'})[k]);
  effect=k==='normal'?null:{k,end:performance.now()+(k==='night'?22000:11000)};
  if(k==='rainbow')remember();message(effectMessages[k]);
@@ -2006,15 +2447,15 @@ function decodeSand(raw){
 }
 function commitSand(){sandboxes[slot].sand=encodeSand();saveAt=0}
 function setTheme(k){
- if(!THEMES.includes(k))return;
+ if(!THEMES.includes(k))return;clearPlacement();
  if(sandbox().theme!==k){remember();sandbox().theme=k;saveSandbox()}
- room.dataset.theme=k;paintBackdrop();hideTray();
+ room.dataset.theme=k;paintBackdrop();
  room.querySelectorAll('[data-theme-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themePick===k)));
  if(k!=='classic'){pop(w*.5,h*.42,18);twinSound.play(k==='glitter'?'glitter':'kitty')}
  message(k==='kitty'?'Hello Kitty Mode: rose lighting, pink fish, and a bow ornament.':k==='kitten'?'Cute Kitten Mode: warm lighting and a paw-print stone.':k==='glitter'?'Glitter Mode! Tap the water to send sparkles flying.':'Classic tank.');
 }
 function pickSand(k){
- hideTray();closeName();placement=k;$('twinDonePlacing').hidden=false;twinSound.play('sand');
+ clearPlacement();toolState(k);twinSound.play('sand');
  message(k==='scoop'?'Drag across a pile to scoop out sand.':'Press and hold to pour. Drag to build sand hills!');
 }
 function sandPoint(x,y,c){
@@ -2067,10 +2508,11 @@ function paintSand(){
  ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(sandCanvas,0,0,w,h);ctx.restore()
 }
 function disasterStart(k){
- hideTray();clearPlacement();remember();
+ clearPlacement();remember();
+ if(k==='quake'&&sandbox().city!=='off'){sandbox().city='rubble';saveSandbox();refreshCityLabel()}
  twinSound.play(k==='meteor'?'meteor':k);
  disaster={k,end:performance.now()+(k==='meteor'?5500:5900),next:0,lastX:w*.5};
- if(k==='quake')message('Earthquake! Watch the decorations wobble and sand slide.');
+ if(k==='quake')message('Earthquake! Watch the city crumble. Look for caves in the rubble.');
  if(k==='meteor')message('Meteor shower! Candy rocks are falling into the tank.');
  if(k==='wave')message('Big wave! Hang on, fishies!');
 }
@@ -2125,7 +2567,7 @@ function themeOverlay(now){
 }
 
 function size(){
- const rect=canvas.getBoundingClientRect();w=Math.max(1,rect.width);h=Math.max(1,rect.height);
+ w=Math.max(1,canvas.clientWidth);h=Math.max(1,canvas.clientHeight);
  const ratio=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.floor(w*ratio);canvas.height=Math.floor(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);paintBackdrop();
 }
 function paintBackdrop(){
@@ -2142,31 +2584,27 @@ function paintBackdrop(){
   g.restore();
  }
 }
-function defaultName(f){return (f.k==='fish'&&(slot?names1:names0)[f.i])|| (f.k==='jelly'?'Wiggle Jelly':f.k==='shark'?'Nibbles':'Fish '+(f.i+1))}
-function name(f){return profiles[slot][f.i]||defaultName(f)}
 function reset(i){
  slot=i;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
- hideTray();clearPlacement();effect=null;flash=[];disaster=null;saveAt=0;
+ clearPlacement();effect=null;flash=[];disaster=null;saveAt=0;
  grains=decodeSand(sandbox().sand);sandMoving=grains.some(Boolean);sandDirty=true;
  room.dataset.theme=sandbox().theme||'classic';
  room.querySelectorAll('[data-theme-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themePick===room.dataset.theme)));
  paintBackdrop();fish=sandbox().stock.map(f=>spawn(f));
- bubbles=[];pellets=[];ripples=[];sparks=[];goal=null;down=null;nextFeed=0;feedFed=false;closeName();
+ bubbles=[];pellets=[];ripples=[];sparks=[];goal=null;down=null;nextFeed=0;feedFed=false;
  for(let j=0;j<9;j++)bubble(w*rng(.04,.96),h*rng(.30,.94));
- message((i?'Moon':'Star')+' Tank · Add stuff, pour sand, or go wild!');
+ refreshCityLabel();message((i?'Moon':'Star')+' Tank · Swipe through a school to scatter it.');
 }
 function bubble(x,y){if(bubbles.length<44)bubbles.push({x,y,r:rng(9,17),speed:rng(26,43),drift:rng(-9,9)})}
 function ring(x,y,color){if(ripples.length>=9)ripples.shift();ripples.push({x,y,t:0,color})}
 function pop(x,y,qty=7){if(sparks.length>80)return;for(let i=0;i<qty;i++){const a=rng(0,TAU),v=rng(30,103);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,c:palettes[slot].colors[i%7]})}}
-function closeName(){pick=null;$('twinNameForm').hidden=true}
 function greet(f){
- if(!f){message('Add a fish to give it a name!');return}
- f.wave=1.1;twinSound.play(f.k==='jelly'?'jelly':'hello');pop(f.x,f.y,5);message('Hi, '+name(f)+'!');
- pick=f.i;$('twinName').value=profiles[slot][f.i]||'';$('twinName').placeholder=defaultName(f);$('twinNameForm').hidden=false;
+ if(!f)return;
+ f.wave=1.1;twinSound.play(f.k==='jelly'?'jelly':f.k==='shark'?'shark':'hello');pop(f.x,f.y,5);message('It said hi!');
 }
 function attract(x,y,useRing){goal={x,y,t:performance.now()+1350};if(useRing)ring(x,y,palettes[slot].foam)}
 function feed(){
- if(!fish.length){message('Add some fish first!');return}
+ clearPlacement();if(!fish.length){message('Add some fish first!');return}
  const now=performance.now();if(now<nextFeed){message('The fish are still munching!');return}nextFeed=now+1400;feedFed=false;
  pellets=Array.from({length:9},(_,i)=>({x:w*(.39+i*.027)+rng(-10,10),y:h*.27+rng(-8,8),v:rng(19,36),t:0}));
  ring(w*.5,h*.29,'#ffe59e');twinSound.play('food');message('Snack time!');
@@ -2179,7 +2617,6 @@ function drawFish(f){
  ctx.save();ctx.translate(-16,0);ctx.rotate(sway);ctx.beginPath();ctx.moveTo(1,0);ctx.quadraticCurveTo(-13,-9,-23,-11);ctx.quadraticCurveTo(-19,-4,-18,0);ctx.quadraticCurveTo(-20,6,-23,12);ctx.quadraticCurveTo(-10,10,1,0);ctx.fillStyle=c;ctx.globalAlpha=.88;ctx.fill();ctx.restore();
  ctx.save();ctx.scale(1,tall);ctx.beginPath();ctx.moveTo(-21,0);ctx.bezierCurveTo(-10,-19,20,-18,24,-2);ctx.bezierCurveTo(27,11,-7,16,-21,0);const glow=ctx.createLinearGradient(0,-14,0,15);glow.addColorStop(0,'#fff2e9');glow.addColorStop(.27,c);glow.addColorStop(1,c+'9a');ctx.fillStyle=glow;ctx.fill();ctx.strokeStyle='#fff3d6aa';ctx.lineWidth=.8;ctx.stroke();
  ctx.beginPath();ctx.moveTo(-4,3);ctx.quadraticCurveTo(-15,6,-10,12);ctx.quadraticCurveTo(-3,10,2,5);ctx.fillStyle='#49377772';ctx.fill();ellipse(ctx,14,-3,4.7,5.1,'#fff7e9');ellipse(ctx,15.6,-2.9,2.55,3.1,'#2b254b');ellipse(ctx,16,-4,.83,.87,'#ffffff');ellipse(ctx,13.8,4,3.6,1.6,'#fff0da8f');if(style==='kitty'||style==='kitten')catBadge(style);ctx.restore();ctx.restore();}
- if(f.wave>0){ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.strokeStyle='#251b52';ctx.lineWidth=3.5;ctx.strokeText(name(f),f.x,f.y-21*sc);ctx.fillStyle='#fff2c4';ctx.fillText(name(f),f.x,f.y-21*sc)}
 }
 function animate(now){
  if(!room.open){frame=0;return}const dt=Math.min(.042,(now-last)/1000||0);last=now;disasterStep(now);runSand(now);const wasDirty=sandDirty;
@@ -2189,7 +2626,8 @@ function animate(now){
  if(!immersed)ctx.drawImage(back,0,0,w,h);
  if(!immersed){if(effect?.k==='night'){ctx.fillStyle='#08092bbd';ctx.fillRect(0,0,w,h)}themeOverlay(now);drawEffects(dt,now);paintSand();sandbox().props.forEach(drawProp)}
  else if(effect&&now>=effect.end){effect=null;flash=[];message('Back to calm. Try another effect!')}
- const top=Math.min(h*.40,132), bottom=Math.max(top+10,h-102), slow=reduce.matches?.65:1;
+ const top=Math.max(18,h*.12), bottom=Math.max(top+12,h*.82), slow=reduce.matches?.65:1;
+ const schools=schoolMap(now);
  for(const p of pellets){p.y+=p.v*dt;p.t+=dt}
  pellets=pellets.filter(p=>p.y<bottom+8&&p.t<9);
  for(const f of fish){
@@ -2199,12 +2637,15 @@ function animate(now){
   if(!target&&effect?.k==='whirlpool'){
    const a=now*.0026+f.i*.72;target={x:w*.5+Math.cos(a)*Math.min(w*.30,125+f.i%5*13),y:h*.54+Math.sin(a)*Math.min(h*.19,49+f.i%4*9)};
   }
-  if(!target&&goal&&now<goal.t&&f.curious){const a=f.i*2.399;target={x:clamp(goal.x+Math.cos(a)*(18+f.i*5),24,w-24),y:clamp(goal.y+Math.sin(a)*(12+f.i*4),top,bottom)}}
-  if(target){const dx=target.x-f.x,dy=target.y-f.y, d=Math.hypot(dx,dy)||1,v=Math.min(d*2.4,pellets.length?118:145)*slow;f.vx+=(dx/d*v-f.vx)*Math.min(1,dt*6);f.vy+=(dy/d*v-f.vy)*Math.min(1,dt*6)}
+  if(!target&&goal&&now<goal.t&&f.curious&&!down?.moved){const a=f.i*2.399;target={x:clamp(goal.x+Math.cos(a)*(10+f.i%6*3),24,w-24),y:clamp(goal.y+Math.sin(a)*(8+f.i%6*2),top,bottom)}}
+  f.guideBlock=f.flee>now||Boolean(pellets.length)||Boolean(goal&&now<goal.t)||Boolean(disaster&&disaster.k==='wave');
+  if(effect?.k!=='whirlpool')target=schoolAim(f,schools.get(f.school),now,top,bottom,target);
+  if(f.flee>now){f.vx*=Math.exp(-dt*1.38);f.vy*=Math.exp(-dt*1.42)}
+  else if(target){const dx=target.x-f.x,dy=target.y-f.y, d=Math.hypot(dx,dy)||1,v=Math.min(d*2.2,pellets.length?118:108)*slow;f.vx+=(dx/d*v-f.vx)*Math.min(1,dt*6);f.vy+=(dy/d*v-f.vy)*Math.min(1,dt*6)}
   else{f.vx+=(f.face*(28+f.s*22)*slow-f.vx)*dt*.85;f.vy+=(Math.sin(f.phase*.54)*12*slow-f.vy)*dt*1.25}
   f.x+=f.vx*dt;f.y+=f.vy*dt;if(Math.abs(f.vx)>9)f.face=Math.sign(f.vx);
-  if(f.x<25||f.x>w-25){f.x=clamp(f.x,25,w-25);f.vx=(f.x<=25?1:-1)*36;f.face=Math.sign(f.vx)}
-  if(f.y<top||f.y>bottom){f.y=clamp(f.y,top,bottom);f.vy=f.y<=top?18:-18}if(!immersed)drawFish(f);else if(f.wave>0){ctx.font='600 13px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#10292d';ctx.strokeText(name(f),f.x,f.y-25);ctx.fillStyle='#f0fffc';ctx.fillText(name(f),f.x,f.y-25)}
+  if(f.x<25||f.x>w-25){f.x=clamp(f.x,25,w-25);f.vx=(f.x<=25?1:-1)*(f.flee>now?Math.max(47,Math.abs(f.vx)*.59):36);f.face=Math.sign(f.vx)}
+  if(f.y<top||f.y>bottom){f.y=clamp(f.y,top,bottom);f.vy=(f.y<=top?1:-1)*(f.flee>now?Math.max(29,Math.abs(f.vy)*.59):18)}if(!immersed)drawFish(f);
  }
  if(!immersed)for(const p of pellets)ellipse(ctx,p.x,p.y,3,3,'#fee29e');
  for(const b of bubbles){b.y-=b.speed*dt*slow;b.x+=b.drift*dt;if(immersed)continue;ellipse(ctx,b.x,b.y,b.r,b.r,'#a5dbff30');ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU);ctx.strokeStyle=palettes[slot].foam+'a0';ctx.lineWidth=1.4;ctx.stroke();ellipse(ctx,b.x-b.r*.29,b.y-b.r*.34,b.r*.16,b.r*.11,'#feeeffcf')}
@@ -2214,50 +2655,75 @@ function animate(now){
  for(const p of sparks){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=dt*30;ctx.globalAlpha=Math.max(0,1-p.t/.45)*(immersed?.55:1);ellipse(ctx,p.x,p.y,immersed?1.4:3,immersed?1.4:3,p.c)}ctx.globalAlpha=1;sparks=sparks.filter(p=>p.t<.45);
  ctx.restore();
  if(immersed){
-  try{window.livingTwin3D.frame({w,h,now,fish,props:sandbox().props,theme:sandbox().theme||'classic',grains,dirty:wasDirty,bubbles,pellets,effect,disaster,reduced:reduce.matches});sandDirty=false}
+  try{window.livingTwin3D.frame({w,h,now,fish,props:sandbox().props,theme:sandbox().theme||'classic',city:sandbox().city||'intact',grains,dirty:wasDirty,bubbles,pellets,effect,disaster,reduced:reduce.matches});sandDirty=false}
   catch(e){console.error('3D sandbox:',e);window.livingTwin3D.end();immersed=false}
  }
  frame=requestAnimationFrame(animate);
 }
-const point=e=>{const b=canvas.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
-canvas.addEventListener('pointerdown',e=>{if(down)return;const [x,y]=point(e);down={id:e.pointerId,x,y,moved:false};canvas.setPointerCapture(e.pointerId);if(BRUSHES.includes(placement)){remember();sandStroke(x,y,placement)}});
-canvas.addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.id)return;const [x,y]=point(e);if(sandPaint){sandStroke(x,y,sandPaint.k);return}if(placement)return;if(Math.hypot(x-down.x,y-down.y)>7)down.moved=true;if(down.moved)attract(x,y,false)});
-canvas.addEventListener('pointerup',e=>{if(!down||e.pointerId!==down.id)return;const [x,y]=point(e),drag=down.moved;down=null;if(sandPaint){sandPaint=null;saveAt=performance.now()+700;return}if(placement){placeAt(x,y);return}if(tray){hideTray();return}if(drag){attract(x,y,true);return}
+const viewPointers=new Map();let viewZoom=1,pinch=null;const splitScene=canvas.parentElement;
+function fitZoom(q){
+ viewZoom=clamp(q,1,2.7);splitScene.style.setProperty('--twin-view-zoom',String(viewZoom));
+ $('twinFit').setAttribute('aria-pressed',String(viewZoom===1))
+}
+function countTouch(e){
+ if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;
+ viewPointers.set(e.pointerId,[e.clientX,e.clientY]);
+ if(viewPointers.size!==2)return;
+ const [a,b]=[...viewPointers.values()];
+ pinch={span:Math.max(Math.hypot(a[0]-b[0],a[1]-b[1]),16),zoom:viewZoom};
+ down=null;sandPaint=null;
+}
+function trackTouch(e){
+ if(!viewPointers.has(e.pointerId))return false;
+ viewPointers.set(e.pointerId,[e.clientX,e.clientY]);if(!pinch)return false;
+ if(viewPointers.size>=2){
+  const [a,b]=[...viewPointers.values()],dist=Math.hypot(a[0]-b[0],a[1]-b[1]);
+  fitZoom(pinch.zoom*dist/pinch.span)
+ }
+ return true
+}
+function releaseTouch(e){
+ const activeGesture=!!pinch;
+ viewPointers.delete(e.pointerId);if(!viewPointers.size)pinch=null;
+ return activeGesture
+}
+$('twinFit').onclick=()=>{fitZoom(1);message('View reset. Your tank is unchanged.');twinSound.play('rewind')};
+canvas.addEventListener('wheel',e=>{
+ if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();fitZoom(viewZoom*Math.exp(-e.deltaY*.006));
+},{passive:false});
+
+const point=e=>{const b=canvas.getBoundingClientRect();return [(e.clientX-b.left)*w/b.width,(e.clientY-b.top)*h/b.height]};
+canvas.addEventListener('pointerdown',e=>{countTouch(e);if(pinch){canvas.setPointerCapture(e.pointerId);return}if(down)return;const [x,y]=point(e);down={id:e.pointerId,x,y,moved:false,prevX:x,prevY:y};canvas.setPointerCapture(e.pointerId);if(BRUSHES.includes(placement)){remember();sandStroke(x,y,placement)}});
+canvas.addEventListener('pointermove',e=>{if(trackTouch(e))return;if(!down||e.pointerId!==down.id)return;const [x,y]=point(e);if(sandPaint){sandStroke(x,y,sandPaint.k);return}if(placement)return;if(Math.hypot(x-down.x,y-down.y)>7)down.moved=true;if(down.moved){swipeWake(down.prevX,down.prevY,x,y);attract(x,y,false)}down.prevX=x;down.prevY=y});
+canvas.addEventListener('pointerup',e=>{if(releaseTouch(e))return;if(!down||e.pointerId!==down.id)return;const [x,y]=point(e),drag=down.moved;if(drag&&!placement)swipeWake(down.prevX,down.prevY,x,y);down=null;if(sandPaint){sandPaint=null;saveAt=performance.now()+700;return}if(placement){placeAt(x,y);return}if(drag){attract(x,y,true);return}
  const b=bubbles.findLast?bubbles.findLast(q=>Math.hypot(x-q.x,y-q.y)<q.r+5):[...bubbles].reverse().find(q=>Math.hypot(x-q.x,y-q.y)<q.r+5);
  if(b){bubbles.splice(bubbles.indexOf(b),1);twinSound.play('pop');pop(b.x,b.y);message('Pop!');return}
  const f=findFish(x,y);if(f){greet(f);return}attract(x,y,true);if(room.dataset.theme!=='classic'){pop(x,y,room.dataset.theme==='glitter'?16:8);if(room.dataset.theme==='glitter')twinSound.play('glitter')}else twinSound.play('pop')
 });
-canvas.addEventListener('pointercancel',()=>{down=null;sandPaint=null});
-$('twinNameForm').addEventListener('submit',e=>{e.preventDefault();if(pick===null)return;const value=$('twinName').value.trim();if(value){profiles[slot][pick]=value;try{localStorage.setItem('living-glass-twin-tank-'+slot,JSON.stringify(profiles[slot]))}catch{}message(value+' says hello!')}closeName();$('twinHello').focus({preventScroll:true})});
-$('twinCancelName').onclick=closeName;
-$('twinHello').onclick=()=>greet(fish[Math.floor(rng(0,fish.length))]);
+canvas.addEventListener('pointercancel',e=>{releaseTouch(e);down=null;sandPaint=null});
 $('twinFeed').onclick=feed;
-$('twinBubbles').onclick=()=>{hideTray();twinSound.play('jelly');for(let n=0;n<33;n++)bubble(w*rng(.08,.93),h*rng(.49,.93));message('Bubble storm! Tap to pop them!')};
+$('twinBubbles').onclick=()=>{twinSound.play('jelly');for(let n=0;n<33;n++)bubble(w*rng(.08,.93),h*rng(.49,.93));message('Bubble storm! Tap to pop them!')};
 
 tabs.forEach((b,i)=>b.onclick=()=>{if(i===slot)return;saveSandbox();reset(i)});
-$('twinAdd').onclick=()=>setTray('twinAddTray');
-$('twinChaos').onclick=()=>setTray('twinChaosTray');
-$('twinThemes').onclick=()=>setTray('twinThemesTray');
-$('twinReset').onclick=()=>{ $('twinResetName').textContent=slot?'Moon Tank':'Star Tank';setTray('twinResetTray')};
 $('twinStarter').onclick=()=>resetTank(false);
 $('twinEmpty').onclick=()=>resetTank(true);
 $('twinUndo').onclick=undo;
 $('twinErase').onclick=()=>choosePlace('erase');
-$('twinDonePlacing').onclick=()=>{clearPlacement();message('Done! Tap Add stuff to build more.')};
+$('twinCity').onclick=rebuildCity;
+$('twinPlay').onclick=()=>{clearPlacement();message('Play: tap a fish, pop a bubble, or drag to lead the school.')};
+room.addEventListener('cancel',e=>{if(placement){e.preventDefault();clearPlacement();message('Play mode.')}});
 room.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add;addStock(k==='school'?'fish':k,k==='school'?8:1)});
 room.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>choosePlace(b.dataset.place));
 room.querySelectorAll('[data-sand]').forEach(b=>b.onclick=()=>pickSand(b.dataset.sand));
 room.querySelectorAll('[data-chaos]').forEach(b=>b.onclick=()=>chaos(b.dataset.chaos));
 room.querySelectorAll('[data-disaster]').forEach(b=>b.onclick=()=>disasterStart(b.dataset.disaster));
-room.querySelectorAll('[data-tray-done]').forEach(b=>b.onclick=hideTray);
 room.querySelectorAll('[data-theme-pick]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themePick));
 window.addEventListener('pagehide',()=>{if(room.open)saveSandbox()});
 
 $('twinExit').onclick=()=>room.close();
-room.addEventListener('cancel',e=>{if(!$('twinNameForm').hidden){e.preventDefault();closeName()}else if(tray||placement){e.preventDefault();hideTray();clearPlacement()}});
 document.addEventListener('keydown',e=>{if(room.open)e.stopPropagation()},true);
 window.addEventListener('resize',()=>{if(room.open)size()});
-room.addEventListener('close',()=>{cancelAnimationFrame(frame);frame=0;if(immersed)window.livingTwin3D.end();immersed=false;saveSandbox();hideTray();clearPlacement();closeName();if(!home.open)home.showModal();$('homeTwins').focus({preventScroll:true})});
+room.addEventListener('close',()=>{cancelAnimationFrame(frame);frame=0;if(immersed)window.livingTwin3D.end();immersed=false;viewPointers.clear();pinch=null;saveSandbox();clearPlacement();if(!home.open)home.showModal();$('homeTwins').focus({preventScroll:true})});
 // Short original synth sounds. No media downloads, no input permissions.
 const twinSound=(()=>{
  let c=null, master=null, stopAt=0, active=0, mute=false, seed=0, bedSource=null, bedGain=null;
@@ -2335,6 +2801,6 @@ const twinSound=(()=>{
  update();return {play};
 })();
 
-$('homeTwins').onclick=()=>{if(!ctx)return;home.close();room.showModal();size();reset(slot);try{immersed=window.livingTwin3D?.start(canvas.parentElement,w,h)||false}catch(e){window.livingTwin3D?.end();immersed=false}last=performance.now();frame=requestAnimationFrame(animate)};
+$('homeTwins').onclick=()=>{if(!ctx)return;home.close();room.showModal();fitZoom(1);size();reset(slot);try{immersed=window.livingTwin3D?.start(canvas.parentElement,w,h)||false}catch(e){window.livingTwin3D?.end();immersed=false}last=performance.now();frame=requestAnimationFrame(animate)};
 })();
 </script></body></html>
