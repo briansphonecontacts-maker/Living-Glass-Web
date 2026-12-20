@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Living Glass v0.9.1 · Aquarium Studio</title><style>*{box-sizing:border-box}body{margin:0;background:#071c20;color:#e5f5ed;font:15px system-ui}canvas{display:block;touch-action:none;width:100%;height:100%}#view{position:fixed;inset:0}header,footer{position:fixed;left:12px;right:12px;background:#092328c9;border:1px solid #ffffff30;border-radius:16px;padding:12px;backdrop-filter:blur(12px)}header{top:12px;pointer-events:none}footer{bottom:12px;max-height:45vh;overflow:auto}button,select{background:#24484a;color:white;border:1px solid #ffffff35;border-radius:10px;padding:10px;margin:3px;font:inherit}small{color:#b3d1c7}#status{margin:5px} 
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Living Glass v0.9.2 · Aquarium Studio</title><style>*{box-sizing:border-box}body{margin:0;background:#071c20;color:#e5f5ed;font:15px system-ui}canvas{display:block;touch-action:none;width:100%;height:100%}#view{position:fixed;inset:0}header,footer{position:fixed;left:12px;right:12px;background:#092328c9;border:1px solid #ffffff30;border-radius:16px;padding:12px;backdrop-filter:blur(12px)}header{top:12px;pointer-events:none}footer{bottom:12px;max-height:45vh;overflow:auto}button,select{background:#24484a;color:white;border:1px solid #ffffff35;border-radius:10px;padding:10px;margin:3px;font:inherit}small{color:#b3d1c7}#status{margin:5px} 
 header{left:10px;right:auto;top:max(8px,env(safe-area-inset-top));padding:7px 10px;font-size:12px;background:#09232899}header small{display:none}#quick{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));right:10px;display:flex;gap:5px;z-index:5}#quick button{margin:0;background:#12363ddd;min-height:44px}footer{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 54px);max-height:60dvh;overscroll-behavior:contain;z-index:4;padding:10px}footer[hidden]{display:none!important}.drawerHead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-10px;background:#102f35;z-index:1;padding:4px;border-radius:8px}#profile{position:fixed;left:10px;right:10px;top:48px;z-index:3;pointer-events:none;font-size:12px;max-width:420px}body.relaxed header,body.relaxed #profile,body.relaxed #quickFeed{display:none!important} @media(min-width:700px){footer{left:auto;width:420px}} body.tv #quick,body.tv header,body.tv #profile,body.tv footer{display:none!important}#tvExit{display:none;position:fixed;z-index:10;right:12px;bottom:12px}body.tv.reveal #tvExit{display:block}#tvPanel label{display:block;margin:8px 0}#tvPanel input[type=url]{display:block;width:100%;min-width:0;background:#071c20;color:#e5f5ed;border:1px solid #ffffff35;border-radius:8px;padding:10px;font:inherit}#tvPanel small[role=status]{display:block;margin:6px 0;line-height:1.4;overflow-wrap:anywhere}#ytDock[hidden]{display:none!important}#ytDock a,#tvPanel a{color:#9ce6dc}#ytFrame iframe{display:block;width:100%;min-width:200px;min-height:200px;border:0}#ytDock{max-height:95dvh;overflow:auto}#ytDockHead{display:flex;justify-content:space-between;align-items:center;gap:8px}#ytDockStatus{display:block;padding:5px;overflow-wrap:anywhere}/* Desktop-first controls keep the glass clear. */
 :root{color-scheme:dark;--lg-ink:#e8f8f3;--lg-dim:#aac4c0}
 body{background:#101818;color:var(--lg-ink)}
@@ -116,17 +116,61 @@ body.lofi-active #quick #quickFeed{display:none}
 #twinHint{width:max-content;max-width:calc(100% - 18px);bottom:68px;left:50%;transform:translateX(-50%);border-radius:99px;background:#21143de8;padding:6px 12px;text-align:center;font-size:clamp(11px,2.5vw,15px);font-weight:750;pointer-events:none}
 #twinNameForm{top:50%;left:50%;transform:translate(-50%,-50%);width:min(310px,calc(100% - 24px));background:#2b1c54;color:white;padding:16px;border:2px solid #ffe3a2;border-radius:20px;box-shadow:0 12px 70px #171338c9}
 #twinNameForm:not([hidden]){display:grid;gap:8px}#twinNameForm label{font-weight:850}#twinName{width:100%;padding:10px 12px;font:16px system-ui;border:1px solid #e0b6ff;border-radius:10px;background:#140e30;color:white}#twinNameForm div{display:flex;gap:8px}
+</style><style>#twinRoom .twin-tools{gap:5px}
+#twinRoom .twin-tools button{font-size:clamp(11px,2.7vw,16px);padding-inline:clamp(6px,1.8vw,15px)}
+#twinRoom #twinAdd{background:#ffe69d;color:#372247;border-color:#fff0bd}
+#twinRoom #twinChaos{background:#913a8c;border-color:#f8b9ef}
+#twinRoom #twinFeed{background:#2b6c75!important;color:white!important}
+.twin-tray{position:absolute;z-index:3;bottom:67px;left:50%;transform:translateX(-50%);width:min(530px,calc(100% - 16px));padding:8px;max-height:calc(100% - 134px);overflow:auto;border:1px solid #ddbcfa;border-radius:15px;background:#221749f5;box-shadow:0 6px 23px #10072d95}
+.twin-tray:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}
+#twinRoom .twin-tray button{white-space:normal;box-shadow:none;line-height:1.1}
+.twin-reset p{grid-column:1/-1;margin:4px;font-size:14px;color:#ffefc1}
+#twinDonePlacing{position:absolute;z-index:2;right:12px;bottom:102px}
+#twinNameForm{z-index:4}
+@media (max-height:410px){#twinRoom .twin-profiles{top:50px}.twin-tray{max-height:calc(100% - 75px)}}
+
+#twinRoom .twin-tools{width:max-content}
+#twinRoom .twin-tools button{padding-inline:clamp(4px,1.25vw,13px)}
+#twinThemes{background:#732769!important;border-color:#ffc7e9!important}
+#twinRoom[data-theme=kitty] h2{color:#ffe3f3;text-shadow:0 3px 0 #891755}
+#twinRoom[data-theme=kitten] h2{color:#ffedcd;text-shadow:0 3px 0 #775091}
+#twinRoom[data-theme=glitter] h2{color:#ffffbe;text-shadow:0 3px 0 #784ba5}
 </style></head><body><dialog id="twinRoom" aria-labelledby="twinTitle">
  <div class="twin-scene"><canvas id="twinCanvas" aria-label="Interactive play aquarium. Tap a fish to say hello or drag to lead the school."></canvas></div>
- <div class="twin-top"><div><p class="twin-kicker">LIVING GLASS PLAY TANK</p><h2 id="twinTitle">ULTRA TWIN MODE</h2></div><button id="twinExit" autofocus>← Main menu</button></div>
+ <div class="twin-top"><div><p class="twin-kicker">LIVING GLASS SANDBOX</p><h2 id="twinTitle">ULTRA TWIN MODE</h2></div><button id="twinExit" autofocus>← Main menu</button></div>
  <div class="twin-profiles" aria-label="Choose a saved play tank">
   <button data-twin="0" aria-pressed="true">✦ Star Tank</button><button data-twin="1" aria-pressed="false">☾ Moon Tank</button>
  </div>
  <div id="twinHint" role="status" aria-live="polite">Tap the glass or drag to lead the fish!</div>
  <form id="twinNameForm" hidden><label for="twinName">Name this fish</label><input id="twinName" maxlength="24" autocomplete="off" placeholder="Fish name"><div><button type="submit">Save name</button><button type="button" id="twinCancelName">Cancel</button></div></form>
- <div class="twin-tools"><button id="twinFeed">✦ Feed fish</button><button id="twinBubbles">◌ More bubbles</button><button id="twinHello">♥ Say hi</button></div>
+ <div class="twin-tools">
+  <button id="twinAdd" aria-expanded="false" aria-controls="twinAddTray">＋ Add stuff</button>
+  <button id="twinChaos" aria-expanded="false" aria-controls="twinChaosTray">⚡ Go wild</button>
+  <button id="twinFeed">✦ Feed fish</button>
+  <button id="twinThemes" aria-controls="twinThemesTray" aria-expanded="false">♡ Themes</button>
+  <button id="twinReset" aria-label="Reset this play tank">↺ Reset</button>
+ </div>
+ <div class="twin-tray" id="twinAddTray" hidden aria-label="Add stuff">
+  <button data-add="fish">＋ Fish</button><button data-add="school">＋ School</button><button data-add="shark">＋ Tiny shark</button><button data-add="jelly">＋ Jellyfish</button>
+  <button data-place="castle">♜ Castle</button><button data-place="coral">✿ Coral</button><button data-place="gem">◆ Crystals</button><button data-place="chest">▣ Treasure</button>
+  <button data-sand="sand">Pour sand</button><button data-sand="rainbowSand">Rainbow sand</button><button data-sand="scoop">Scoop sand</button><button id="twinErase">✕ Eraser</button><button id="twinUndo">↶ Undo</button><button data-tray-done>Done</button>
+ </div>
+ <div class="twin-tray" id="twinChaosTray" hidden aria-label="Go wild">
+  <button data-disaster="quake">Earthquake</button><button data-disaster="wave">Big wave</button><button data-disaster="meteor">Meteor shower</button><button id="twinBubbles">◌ Bubble storm</button><button data-chaos="disco">✦ Fish disco</button><button data-chaos="giant">◎ Giant fish</button>
+  <button data-chaos="whirlpool">⟳ Whirlpool</button><button data-chaos="rainbow">✧ Rainbow rain</button><button data-chaos="night">☾ Lights off</button><button data-chaos="normal">Calm down</button><button id="twinHello">♥ Name a fish</button><button data-tray-done>Done</button>
+ </div>
+ <div class="twin-tray" id="twinThemesTray" hidden aria-label="Sandbox themes">
+  <button data-theme-pick="classic" aria-pressed="true">Classic</button><button data-theme-pick="glitter" aria-pressed="false">✦ Glitter Mode</button>
+  <button data-theme-pick="kitty" aria-pressed="false">♡ Hello Kitty Mode</button><button data-theme-pick="kitten" aria-pressed="false">☾ Cute Kitten Mode</button><button data-tray-done>Done</button>
+ </div>
+ <div class="twin-tray twin-reset" id="twinResetTray" hidden aria-label="Reset this play tank">
+  <p>Start fresh in <strong id="twinResetName"></strong>? The other tank stays as it is.</p>
+  <button id="twinStarter">Starter fish</button><button id="twinEmpty">Empty tank</button><button data-tray-done>Cancel</button>
+ </div>
+ <button id="twinDonePlacing" hidden>✓ Done</button>
+
 </dialog>
-<div id="view" aria-label="3D aquarium"></div><div id="startup" role="status">Opening the aquarium…</div><header><b>LIVING GLASS</b> · 0.9.1 · Aquarium Studio<br><small>Drag to orbit · Scroll to zoom · Shift-drag to pan · T for TV</small></header><div id="profile" style="display:none;padding:8px;background:#102f35;border-radius:8px"></div><nav id="quick"><button id="quickHome" title="Main menu (H)">Home</button><button id="tvStart" hidden>TV mode</button><button id="lofiToggle" aria-pressed="false" title="Toggle the Lo-Fi aquarium">Lo-Fi</button><button id="lofiEQ" hidden aria-label="Lo-Fi equalizer" aria-pressed="false" title="Make the neon school move to the Lo-Fi soundtrack">EQ</button><button id="quickFeed">Feed</button><button id="quickReset" title="Center the aquarium (R)">Center view</button><button id="menuToggle" aria-expanded="false" aria-controls="drawer">Controls</button></nav><dialog id="worldHome" aria-labelledby="homeTitle">
+<div id="view" aria-label="3D aquarium"></div><div id="startup" role="status">Opening the aquarium…</div><header><b>LIVING GLASS</b> · 0.9.2 · Aquarium Studio<br><small>Drag to orbit · Scroll to zoom · Shift-drag to pan · T for TV</small></header><div id="profile" style="display:none;padding:8px;background:#102f35;border-radius:8px"></div><nav id="quick"><button id="quickHome" title="Main menu (H)">Home</button><button id="tvStart" hidden>TV mode</button><button id="lofiToggle" aria-pressed="false" title="Toggle the Lo-Fi aquarium">Lo-Fi</button><button id="lofiEQ" hidden aria-label="Lo-Fi equalizer" aria-pressed="false" title="Make the neon school move to the Lo-Fi soundtrack">EQ</button><button id="quickFeed">Feed</button><button id="quickReset" title="Center the aquarium (R)">Center view</button><button id="menuToggle" aria-expanded="false" aria-controls="drawer">Controls</button></nav><dialog id="worldHome" aria-labelledby="homeTitle">
  <div class="home-top"><span>LIVING GLASS <i>·</i> AQUARIUM STUDIO</span><button id="homeClose" aria-label="Close main menu">Close ✕</button></div>
  <h1 id="homeTitle">Choose your aquarium</h1>
  <p class="home-intro">Jump into a stocked world, mix your own look, or pick up where you left off.</p>
@@ -134,7 +178,7 @@ body.lofi-active #quick #quickFeed{display:none}
   <button id="homeContinue" autofocus><strong>My aquarium</strong><small id="homeCurrent">Continue your current tank</small></button>
   <button id="homeLoFi"><strong>Lo-Fi neon</strong><small>Sunset video, your song, optional fish EQ</small></button>
   <button id="homeTV"><strong>TV mode</strong><small>Fullscreen on the current aquarium</small></button>
-  <button id="homeTwins"><strong>✦ ULTRA TWIN MODE ✦</strong><small>Tap, feed, and play in your own tank</small></button>
+  <button id="homeTwins"><strong>✦ ULTRA TWIN MODE ✦</strong><small>Build a tank, pour sand, and unleash cute chaos</small></button>
  </div>
  <div class="home-heading"><h2>Ready-made worlds</h2><small>Each opens as a separate stocked aquarium.</small></div>
  <div id="worldCards" class="world-cards"></div>
@@ -1411,13 +1455,268 @@ const rng=(a,b)=>a+(b-a)*Math.random(), clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 const mid=(n,i)=>((Math.sin(i*72.928+n*2.91)*23167.873)%1+1)%1;
 const message=s=>{$('twinHint').textContent=s};
 function ellipse(g,x,y,rx,ry,color){g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.fillStyle=color;g.fill()}
+const KINDS=['fish','shark','jelly'], DECORS=['castle','coral','gem','chest'];
+const setIds=['twinAddTray','twinChaosTray','twinResetTray','twinThemesTray'];
+const defaultFish=()=>Array.from({length:12},(_,i)=>({i,k:'fish'}));
+const storeKey=i=>'living-glass-sandbox-v1-'+i;
+const history=[[],[]];
+function readSandbox(i){
+ try{
+  const d=JSON.parse(localStorage.getItem(storeKey(i)));
+  if(d&&Array.isArray(d.stock)&&Array.isArray(d.props)){
+   const seen=new Set(),stock=d.stock.slice(0,64).filter(o=>o&&Number.isSafeInteger(o.i)&&o.i>=0&&KINDS.includes(o.k)&&!seen.has(o.i)&&seen.add(o.i));
+   return {stock,theme:['classic','glitter','kitty','kitten'].includes(d.theme)?d.theme:'classic',sand:typeof d.sand==='string'?d.sand:'',props:d.props.slice(0,36).filter(o=>o&&DECORS.includes(o.k)&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&o.x>=0&&o.x<=1&&o.y>=0&&o.y<=1)};
+  }
+ }catch{}
+ return {stock:defaultFish(),props:[],theme:'classic',sand:''};
+}
+const sandboxes=[readSandbox(0),readSandbox(1)];
+let placement=null, effect=null, flash=[], tray=null;
+function sandbox(){return sandboxes[slot]}
+const label=k=>({fish:'fish',shark:'tiny shark',jelly:'jellyfish',castle:'castle',coral:'coral',gem:'crystals',chest:'treasure chest'}[k]||k);
+function saveSandbox(syncSand=true){
+ if(syncSand)commitSand();
+ try{localStorage.setItem(storeKey(slot),JSON.stringify(sandbox()));localStorage.setItem('living-glass-twin-tank-'+slot,JSON.stringify(profiles[slot]))}catch{}
+}
+function remember(){
+ commitSand();const h=history[slot];h.push(JSON.stringify({s:sandbox(),names:profiles[slot]}));if(h.length>18)h.shift()
+}
+function undo(){
+ const raw=history[slot].pop();
+ clearPlacement();hideTray();
+ if(!raw){message('Nothing to undo in this tank yet.');return}
+ const d=JSON.parse(raw);sandboxes[slot]=d.s;profiles[slot]=d.names;saveSandbox(false);reset(slot);message('Undone!');
+}
+function setTray(id){
+ closeName();clearPlacement();const next=id===tray?null:id;hideTray();if(!next)return;
+ tray=next;$(next).hidden=false;
+ $('twinAdd').setAttribute('aria-expanded',String(next==='twinAddTray'));
+ $('twinChaos').setAttribute('aria-expanded',String(next==='twinChaosTray'));
+ $('twinReset').setAttribute('aria-expanded',String(next==='twinResetTray'));
+ $('twinThemes').setAttribute('aria-expanded',String(next==='twinThemesTray'));
+}
+function hideTray(){
+ tray=null;setIds.forEach(id=>$(id).hidden=true);
+ for(const id of ['twinAdd','twinChaos','twinReset','twinThemes'])$(id).setAttribute('aria-expanded','false');
+}
+function clearPlacement(){sandPaint=null;placement=null;$('twinDonePlacing').hidden=true}
+function choosePlace(k){
+ hideTray();closeName();placement=k;$('twinDonePlacing').hidden=false;
+ message(k==='erase'?'Tap fish or decorations to erase them.':'Tap the water to place '+label(k)+'. Keep tapping for more!');
+}
+function spawn(entry,x=w*rng(.13,.88),y=h*rng(.30,.73)){
+ const j=entry.i;return {...entry,x,y,vx:(j%2?1:-1)*rng(25,54),vy:rng(-11,11),phase:rng(0,TAU),s:rng(.76,1.15),face:j%2?1:-1,wave:0,curious:j%6!==4}
+}
+function addStock(k,n=1){
+ const s=sandbox();n=Math.min(n,64-s.stock.length);
+ if(!n){message('Tank is packed! Remove a fish with Eraser or reset.');return}
+ remember();hideTray();
+ let next=0;const used=new Set([...s.stock.map(f=>f.i),...Object.keys(profiles[slot]).filter(k=>/^\d+$/.test(k)).map(Number)]);
+ for(let j=0;j<n;j++){while(used.has(next))next++;const f={i:next++,k};s.stock.push(f);fish.push(spawn(f,w*rng(.40,.60),h*rng(.43,.62)))}
+ saveSandbox();pop(w*.5,h*.49,9);message(n>1?n+' new fish joined the school!':'Added a '+label(k)+'!');
+}
+function placeAt(x,y){
+ const s=sandbox();
+ if(placement==='erase'){
+  const j=s.props.findLastIndex?s.props.findLastIndex(o=>Math.hypot(x-o.x*w,y-o.y*h)<32):s.props.map(o=>Math.hypot(x-o.x*w,y-o.y*h)<32).lastIndexOf(true);
+  if(j!==-1){remember();s.props.splice(j,1);saveSandbox();pop(x,y,6);message('Decoration removed.');return}
+  const f=findFish(x,y);
+  if(f){remember();s.stock=s.stock.filter(o=>o.i!==f.i);fish=fish.filter(o=>o.i!==f.i);delete profiles[slot][f.i];saveSandbox();pop(x,y,6);message('Fish removed.');return}
+  message('Tap closer to a fish or decoration.');return;
+ }
+ if(s.props.length>=36){message('36 decorations! Try Eraser or reset for more room.');return}
+ remember();s.props.push({k:placement,x:clamp(x/w,0,1),y:clamp(y/h,0,1)});saveSandbox();pop(x,y,5);message(label(placement)+' placed! Tap again for another.');
+}
+function findFish(x,y){
+ return fish.reduce((best,f)=>{const d=Math.hypot((x-f.x)*.82,(y-f.y)*1.2);const extra=f.k==='shark'?12:0;return d<best.d&&d<25+extra?{f,d}:best},{f:null,d:Infinity}).f
+}
+function resetTank(empty){
+ remember();sandboxes[slot]={stock:empty?[]:defaultFish(),props:[],sand:"",theme:sandbox().theme||"classic"};profiles[slot]={};saveSandbox(false);reset(slot);
+ message(empty?'Blank tank! Tap Add stuff to make it yours.':'Fresh tank! The starter fish are back.');
+}
+const effectMessages={disco:'Fish disco! Watch them dance and change colors.',giant:'Giant fish! Even the tiny shark got bigger.',whirlpool:'Whirlpool! Watch everyone orbit the middle.',rainbow:'Rainbow rain!',night:'Lights out. Look for glowing fish!',normal:'Back to calm.'};
+function chaos(k){
+ hideTray();flash=[];
+ effect=k==='normal'?null:{k,end:performance.now()+(k==='night'?22000:11000)};
+ message(effectMessages[k]);
+ if(k!=='normal')pop(w*.5,h*.52,12);
+}
+function drawProp(o){
+ const sc=clamp(Math.min(w,h)/420,.72,1.40);
+ ctx.save();ctx.translate(w*o.x,h*o.y);ctx.scale(sc,sc);ellipse(ctx,0,15,24,5,'#21124575');ctx.lineJoin='round';
+ if(o.k==='castle'){
+  ctx.fillStyle='#bb9bee';ctx.strokeStyle='#efdaff';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-23,13);ctx.lineTo(-23,-13);ctx.lineTo(-17,-13);ctx.lineTo(-17,-7);ctx.lineTo(-11,-7);ctx.lineTo(-11,-13);ctx.lineTo(-3,-13);ctx.lineTo(-3,-22);ctx.lineTo(3,-22);ctx.lineTo(3,-13);ctx.lineTo(10,-13);ctx.lineTo(10,-7);ctx.lineTo(16,-7);ctx.lineTo(16,-13);ctx.lineTo(23,-13);ctx.lineTo(23,13);ctx.closePath();ctx.fill();ctx.stroke();ellipse(ctx,0,10,7,9,'#563885');ctx.fillStyle='#ffdc99';ctx.fillRect(-17,-2,4,6);ctx.fillRect(13,-2,4,6);
+ }else if(o.k==='coral'){
+  [[-21,-13],[-11,-20],[0,-23],[12,-18],[22,-13]].forEach(([x,y],i)=>{ctx.beginPath();ctx.moveTo(0,14);ctx.quadraticCurveTo(x*.7,0,x,y);ctx.lineWidth=5;ctx.lineCap='round';ctx.strokeStyle=i%2?'#ff90c2':'#ffc09f';ctx.stroke();ellipse(ctx,x,y,4,5,ctx.strokeStyle)});
+ }else if(o.k==='gem'){
+  [[-13,3,9,'#70efcf'],[0,-7,12,'#9bddff'],[14,4,8,'#edb7ff']].forEach(([x,y,r,c])=>{ctx.beginPath();ctx.moveTo(x-r,y+8);ctx.lineTo(x-r,y-1);ctx.lineTo(x,y-r-3);ctx.lineTo(x+r,y-1);ctx.lineTo(x+r,y+10);ctx.closePath();ctx.fillStyle=c;ctx.fill();ctx.strokeStyle='#fff4fc';ctx.stroke();ctx.beginPath();ctx.moveTo(x,y-r-3);ctx.lineTo(x,y+10);ctx.stroke()});
+ }else {
+  ctx.fillStyle='#bb785e';ctx.fillRect(-18,-5,36,19);ctx.beginPath();ctx.ellipse(0,-4,18,10,0,Math.PI,TAU);ctx.fill();ctx.strokeStyle='#ffdb8e';ctx.lineWidth=2;ctx.strokeRect(-18,-5,36,19);ctx.fillStyle='#ffe89d';ctx.fillRect(-4,-6,8,10);ellipse(ctx,0,0,1.4,2,'#8a5c46');
+ }
+ ctx.restore()
+}
+function oddFish(f,c,sc,sway){
+ ctx.save();ctx.translate(f.x,f.y);ctx.scale(sc*f.face,sc);
+ if(f.k==='jelly'){
+  ctx.fillStyle=c+'e8';ctx.beginPath();ctx.ellipse(0,-2,16,13,0,Math.PI,TAU);ctx.quadraticCurveTo(8,5,4,1);ctx.quadraticCurveTo(0,7,-4,1);ctx.quadraticCurveTo(-9,5,-16,-2);ctx.fill();
+  for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(i*5,1);ctx.quadraticCurveTo(i*5+8*sway,12,i*6+5*sway,18+Math.abs(i)*2);ctx.strokeStyle=c;ctx.lineWidth=1.8;ctx.stroke()}
+  ellipse(ctx,1,-7,1.6,1.9,'#37234d');ellipse(ctx,8,-7,1.6,1.9,'#37234d');
+ }else{
+  ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(-23,0);ctx.lineTo(-37,-15-sway*17);ctx.lineTo(-34,1);ctx.lineTo(-38,12+sway*17);ctx.lineTo(-22,5);ctx.quadraticCurveTo(6,20,30,4);ctx.quadraticCurveTo(36,-4,23,-10);ctx.quadraticCurveTo(12,-14,2,-13);ctx.lineTo(-4,-24);ctx.quadraticCurveTo(-12,-23,-14,-11);ctx.quadraticCurveTo(-20,-7,-23,0);ctx.fill();
+  ctx.beginPath();ctx.moveTo(-21,4);ctx.quadraticCurveTo(8,5,30,3);ctx.quadraticCurveTo(12,16,-11,11);ctx.fillStyle='#eff6ffb8';ctx.fill();ellipse(ctx,22,-4,3.6,3.9,'#fff8eb');ellipse(ctx,23,-4,2.3,2.6,'#263751');
+ }
+ ctx.restore()
+}
+function drawEffects(dt,now){
+ if(!effect)return;
+ if(now>=effect.end){effect=null;flash=[];message('Back to calm. Try another effect!');return}
+ if(effect.k==='rainbow'){
+  if(flash.length<90&&Math.random()<dt*130)for(let j=0;j<5;j++)flash.push({x:w*rng(.06,.94),y:h*.20,v:rng(67,148),c:palettes[slot].colors[Math.floor(rng(0,7))],r:rng(2,4)});
+  for(const a of flash){a.y+=a.v*dt;ellipse(ctx,a.x,a.y,a.r,a.r*1.65,a.c)}flash=flash.filter(a=>a.y<h*.89);
+ }
+ if(effect.k==='disco'){
+  ctx.save();ctx.globalAlpha=reduce.matches?.12:.22;for(let j=0;j<4;j++){const x=w*(.5+Math.sin(now*.001+j*1.4)*.30);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x-w*.13,h);ctx.lineTo(x+w*.19,h);ctx.fillStyle=palettes[slot].colors[j+2];ctx.fill()}ctx.restore()
+ }
+ if(effect.k==='whirlpool'){ctx.save();ctx.translate(w*.5,h*.54);ctx.rotate(reduce.matches?0:now*.00055);for(let i=1;i<5;i++){ctx.beginPath();ctx.ellipse(0,0,i*24,i*14,0,.3,4.6);ctx.strokeStyle='#b9f9ff33';ctx.lineWidth=2;ctx.stroke()}ctx.restore()}
+}
+const SX=112,SY=74, FLOOR=SY-6, BRUSHES=['sand','rainbowSand','scoop'];
+const THEMES=['classic','glitter','kitty','kitten'];
+const sandCanvas=document.createElement('canvas');sandCanvas.width=SX;sandCanvas.height=SY;
+const sandCtx=sandCanvas.getContext('2d'),sandImage=sandCtx.createImageData(SX,SY);
+let grains=new Uint8Array(SX*SY),sandPaint=null,sandDirty=true,sandMoving=false,sandTick=0,saveAt=0,disaster=null,lastThemeBurst=0;
+const sandColors=[[0,0,0],[255,210,134],[255,233,164],[224,157,113],[255,153,208],[185,161,252],[133,223,252],[146,248,204],[254,229,132]];
+const themeLabels={classic:'Classic',glitter:'Glitter Mode',kitty:'Hello Kitty Mode',kitten:'Cute Kitten Mode'};
+function encodeSand(){return grains.some(Boolean)?btoa(String.fromCharCode(...grains)):''}
+function decodeSand(raw){
+ const g=new Uint8Array(SX*SY);if(typeof raw!=='string'||raw.length>g.length*2)return g;
+ try{const d=atob(raw);if(d.length!==g.length)return g;for(let i=0;i<d.length;i++)g[i]=d.charCodeAt(i)<sandColors.length?d.charCodeAt(i):0}catch{}
+ return g
+}
+function commitSand(){sandboxes[slot].sand=encodeSand();saveAt=0}
+function setTheme(k){
+ if(!THEMES.includes(k))return;
+ if(sandbox().theme!==k){remember();sandbox().theme=k;saveSandbox()}
+ room.dataset.theme=k;paintBackdrop();hideTray();
+ room.querySelectorAll('[data-theme-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themePick===k)));
+ if(k!=='classic')pop(w*.5,h*.42,18);
+ message(k==='kitty'?'Hello Kitty Mode! Bows, hearts, and strawberry fish.':k==='kitten'?'Cute Kitten Mode! Paw prints and kitten-faced swimmers.':k==='glitter'?'Glitter Mode! Tap the water to send sparkles flying.':'Classic tank.');
+}
+function pickSand(k){
+ hideTray();closeName();placement=k;$('twinDonePlacing').hidden=false;
+ message(k==='scoop'?'Drag across a pile to scoop out sand.':'Press and hold to pour. Drag to build sand hills!');
+}
+function sandPoint(x,y,c){
+ const X=clamp(Math.floor(x/w*SX),1,SX-2),Y=clamp(Math.floor(y/h*SY),1,FLOOR-1);
+ if(c==='scoop'){
+  for(let j=-3;j<=3;j++)for(let i=-4;i<=4;i++)if(i*i+j*j<18){const xx=X+i,yy=Y+j;if(xx>=0&&xx<SX&&yy>=0&&yy<FLOOR)grains[yy*SX+xx]=0}
+ }else{
+  for(let j=0;j<15;j++){
+   const xx=clamp(X+Math.floor(rng(-3,4)),0,SX-1),yy=Math.max(0,Y-Math.floor(rng(0,3))), k=yy*SX+xx;
+   if(!grains[k])grains[k]=c==='sand'?Math.floor(rng(1,4)):4+(Math.floor(X*.24+Y*.25+Math.random()*2)%5)
+  }
+ }
+ sandDirty=true;sandMoving=true;saveAt=performance.now()+850;
+}
+function sandStroke(x,y,k){
+ if(sandPaint){
+  const steps=Math.min(40,Math.max(1,Math.ceil(Math.hypot(x-sandPaint.x,y-sandPaint.y)/Math.max(3,Math.min(w/SX,h/SY)*1.3))));
+  for(let j=1;j<=steps;j++)sandPoint(sandPaint.x+(x-sandPaint.x)*j/steps,sandPaint.y+(y-sandPaint.y)*j/steps,k)
+ }else sandPoint(x,y,k);
+ sandPaint={x,y,k}
+}
+function runSand(now){
+ if(now-sandTick<27)return;sandTick=now;
+ if(sandPaint&&sandPaint.k!=='scoop')sandPoint(sandPaint.x,sandPaint.y,sandPaint.k);
+ if(sandMoving){
+  let moved=false;
+  for(let n=0;n<2;n++)for(let y=FLOOR-2;y>=0;y--){
+   const flip=((y+n+Math.floor(now/27))&1)===0;
+   for(let c=0;c<SX;c++){
+    const x=flip?c:SX-1-c,i=y*SX+x,v=grains[i];if(!v)continue;
+    const below=i+SX;
+    if(!grains[below]){grains[below]=v;grains[i]=0;moved=true;continue}
+    // Only the top of a pile slides sideways, leaving a gradual slope.
+    if(y>0&&grains[i-SX])continue;
+    const first=flip?-1:1;
+    for(const d of [first,-first])if(x+d>=0&&x+d<SX&&!grains[i+d]&&!grains[below+d]){grains[below+d]=v;grains[i]=0;moved=true;break}
+   }
+  }
+  sandMoving=moved;sandDirty=sandDirty||moved;
+ }
+ if(saveAt&&now>saveAt&&!sandPaint&&!sandMoving)saveSandbox();
+}
+function paintSand(){
+ if(sandDirty){
+  const p=sandImage.data;
+  for(let i=0;i<grains.length;i++){const v=grains[i],c=sandColors[v];p.set(c,i*4);p[i*4+3]=v?255:0}
+  sandCtx.putImageData(sandImage,0,0);sandDirty=false
+ }
+ ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(sandCanvas,0,0,w,h);ctx.restore()
+}
+function disasterStart(k){
+ hideTray();clearPlacement();remember();
+ disaster={k,end:performance.now()+(k==='meteor'?5500:5900),next:0,lastX:w*.5};
+ if(k==='quake')message('Earthquake! Watch the decorations wobble and sand slide.');
+ if(k==='meteor')message('Meteor shower! Candy rocks are falling into the tank.');
+ if(k==='wave')message('Big wave! Hang on, fishies!');
+}
+function disasterStep(now){
+ if(!disaster)return;
+ const d=disaster;
+ if(now>=d.end){disaster=null;saveSandbox();message('All clear. The fish are fine!');return}
+ if(now<d.next)return;
+ d.next=now+(d.k==='meteor'?370:145);
+ if(d.k==='meteor'){
+  d.lastX=w*rng(.08,.92);sandPoint(d.lastX,h*rng(.23,.45),'rainbowSand');ring(d.lastX,h*.29,'#ffdbef');
+  if(!reduce.matches)pop(d.lastX,h*.29,9)
+ }else{
+  const shift=d.k==='wave'?1:(Math.random()<.5?-1:1);
+  for(const o of sandbox().props)o.x=clamp(o.x+shift*(d.k==='wave'?.007:.008),.045,.955);
+  const start=Math.floor(rng(0,SX));
+  for(let c=0;c<28;c++){
+   const x=(start+c*17)%SX;let y=0;while(y<FLOOR&&!grains[y*SX+x])y++;
+   const xx=x+shift*2,yy=y-1;
+   if(yy>=0&&y<FLOOR&&xx>=0&&xx<SX&&!grains[yy*SX+xx]){grains[yy*SX+xx]=grains[y*SX+x];grains[y*SX+x]=0;sandMoving=true;sandDirty=true}
+  }
+  if(d.k==='wave')goal={x:w*.83,y:h*.54+Math.sin(now*.007)*h*.13,t:now+200};
+ }
+}
+function themeMark(g,x,y,r,k) {
+ g.save();g.translate(x,y);g.scale(r,r);
+ const c=k==='kitten'?'#b4a3ff':'#ffafdb';
+ if(k==='glitter'){g.fillStyle='#fff3ae';g.beginPath();g.moveTo(0,-1);g.quadraticCurveTo(.12,-.12,1,0);g.quadraticCurveTo(.12,.12,0,1);g.quadraticCurveTo(-.12,.12,-1,0);g.quadraticCurveTo(-.12,-.12,0,-1);g.fill()}
+ if(k==='kitty'){g.fillStyle=c;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-1.22,-1.23,-1,-.08);g.quadraticCurveTo(-1.18,.97,0,.19);g.quadraticCurveTo(1.18,.97,1,-.08);g.quadraticCurveTo(1.22,-1.23,0,0);g.fill();ellipse(g,0,.04,.27,.24,'#ffdef2')}
+ if(k==='kitten'){ellipse(g,0,.3,.52,.49,c);[[-.61,-.24],[-.24,-.66],[.24,-.66],[.61,-.24]].forEach(([a,b])=>ellipse(g,a,b,.21,.27,c))}
+ g.restore()
+}
+function catBadge(k){
+ ctx.save();ctx.translate(12,-9);
+ ctx.fillStyle=k==='kitty'?'#fff5fa':'#ffdbaf';ctx.strokeStyle='#693d70';ctx.lineWidth=.9;
+ ctx.beginPath();ctx.moveTo(-9,-2);ctx.lineTo(-9,-10);ctx.lineTo(-3,-6.5);ctx.quadraticCurveTo(0,-7,3,-6.5);ctx.lineTo(9,-10);ctx.lineTo(9,-2);ctx.bezierCurveTo(14,8,-14,8,-9,-2);ctx.fill();ctx.stroke();
+ ellipse(ctx,-3.8,-.1,1,1.25,'#482a59');ellipse(ctx,3.8,-.1,1,1.25,'#482a59');ellipse(ctx,0,2,.98,.68,k==='kitty'?'#ffcb67':'#f380a1');
+ ctx.beginPath();ctx.moveTo(-5,2);ctx.lineTo(-10,1);ctx.moveTo(-5,3.5);ctx.lineTo(-10,4);ctx.moveTo(5,2);ctx.lineTo(10,1);ctx.moveTo(5,3.5);ctx.lineTo(10,4);ctx.stroke();
+ if(k==='kitty')themeMark(ctx,7,-6,4,k);
+ ctx.restore();
+}
+function themeOverlay(now){
+ const k=sandbox().theme||'classic';if(k==='classic')return;
+ ctx.save();
+ for(let i=0;i<(k==='glitter'?28:10);i++){
+  const moving=reduce.matches?0:now*(k==='glitter'?.000045:.000021);
+  let x=w*mid(61,i),y=h*(.22+.64*((mid(70,i)+moving*(1+mid(90,i)))%1));
+  ctx.globalAlpha=k==='glitter'?(.35+(.36*Math.sin(i*4+now*.003)**2)):.26;
+  themeMark(ctx,x,y,(k==='glitter'?2.5:5)+mid(53,i)*4,k)
+ }
+ ctx.restore()
+}
+
 function size(){
  const rect=canvas.getBoundingClientRect();w=Math.max(1,rect.width);h=Math.max(1,rect.height);
  const ratio=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.floor(w*ratio);canvas.height=Math.floor(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);paintBackdrop();
 }
 function paintBackdrop(){
- back=document.createElement('canvas');back.width=Math.ceil(w);back.height=Math.ceil(h);const g=back.getContext('2d'),p=palettes[slot];
- let gradient=g.createLinearGradient(0,0,0,h);gradient.addColorStop(0,p.top);gradient.addColorStop(.42,p.middle);gradient.addColorStop(1,p.bottom);g.fillStyle=gradient;g.fillRect(0,0,w,h);
+ back=document.createElement('canvas');back.width=Math.ceil(w);back.height=Math.ceil(h);const g=back.getContext('2d'),theme=sandbox().theme||'classic',special={glitter:['#402174','#294f8a','#442565'],kitty:['#672954','#85426d','#452450'],kitten:['#403674','#69619e','#42315e']}[theme],p=palettes[slot];
+ let gradient=g.createLinearGradient(0,0,0,h);gradient.addColorStop(0,special?.[0]||p.top);gradient.addColorStop(.42,special?.[1]||p.middle);gradient.addColorStop(1,special?.[2]||p.bottom);g.fillStyle=gradient;g.fillRect(0,0,w,h);
  for(let i=0;i<6;i++){let x=w*(i*.20-.18);g.beginPath();g.moveTo(x,0);g.lineTo(x+w*.08,0);g.lineTo(x+w*.34,h);g.lineTo(x+w*.15,h);g.fillStyle='#d4ebff0c';g.fill()}
  for(let i=0;i<48;i++)ellipse(g,w*mid(1,i),h*mid(2,i),.7+mid(3,i)*1.5,.7+mid(3,i)*1.5,'#ffecfd45');
  g.beginPath();g.moveTo(0,h);g.lineTo(0,h*.92);g.bezierCurveTo(w*.18,h*.83,w*.51,h*.97,w*.78,h*.91);g.quadraticCurveTo(w*.94,h*.87,w,h*.93);g.lineTo(w,h);g.fillStyle=p.sand;g.fill();
@@ -1429,39 +1728,52 @@ function paintBackdrop(){
   g.restore();
  }
 }
-function name(f){return profiles[slot][f.i]||(slot?names1:names0)[f.i]}
+function defaultName(f){return (f.k==='fish'&&(slot?names1:names0)[f.i])|| (f.k==='jelly'?'Wiggle Jelly':f.k==='shark'?'Nibbles':'Fish '+(f.i+1))}
+function name(f){return profiles[slot][f.i]||defaultName(f)}
 function reset(i){
- slot=i;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));paintBackdrop();
- fish=Array.from({length:12},(_,j)=>({i:j,x:w*rng(.12,.89),y:h*rng(.30,.73),vx:(j%2?1:-1)*rng(25,54),vy:rng(-11,11),phase:rng(0,TAU),s:rng(.76,1.15),face:j%2?1:-1,wave:0,curious:j<8}));
+ slot=i;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ hideTray();clearPlacement();effect=null;flash=[];disaster=null;saveAt=0;
+ grains=decodeSand(sandbox().sand);sandMoving=grains.some(Boolean);sandDirty=true;
+ room.dataset.theme=sandbox().theme||'classic';
+ room.querySelectorAll('[data-theme-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themePick===room.dataset.theme)));
+ paintBackdrop();fish=sandbox().stock.map(f=>spawn(f));
  bubbles=[];pellets=[];ripples=[];sparks=[];goal=null;down=null;nextFeed=0;feedFed=false;closeName();
  for(let j=0;j<9;j++)bubble(w*rng(.04,.96),h*rng(.30,.94));
- message((i?'Moon':'Star')+' Tank · Tap the glass or drag to lead the fish!');
+ message((i?'Moon':'Star')+' Tank · Add stuff, pour sand, or go wild!');
 }
-function bubble(x,y){if(bubbles.length<26)bubbles.push({x,y,r:rng(9,17),speed:rng(26,43),drift:rng(-9,9)})}
+function bubble(x,y){if(bubbles.length<44)bubbles.push({x,y,r:rng(9,17),speed:rng(26,43),drift:rng(-9,9)})}
 function ring(x,y,color){if(ripples.length>=9)ripples.shift();ripples.push({x,y,t:0,color})}
 function pop(x,y,qty=7){if(sparks.length>80)return;for(let i=0;i<qty;i++){const a=rng(0,TAU),v=rng(30,103);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,c:palettes[slot].colors[i%7]})}}
 function closeName(){pick=null;$('twinNameForm').hidden=true}
 function greet(f){
- if(!f)return;
+ if(!f){message('Add a fish to give it a name!');return}
  f.wave=1.1;pop(f.x,f.y,5);message('Hi, '+name(f)+'!');
- pick=f.i;$('twinName').value=profiles[slot][f.i]||'';$('twinName').placeholder=(slot?names1:names0)[f.i];$('twinNameForm').hidden=false;
+ pick=f.i;$('twinName').value=profiles[slot][f.i]||'';$('twinName').placeholder=defaultName(f);$('twinNameForm').hidden=false;
 }
 function attract(x,y,useRing){goal={x,y,t:performance.now()+1350};if(useRing)ring(x,y,palettes[slot].foam)}
 function feed(){
+ if(!fish.length){message('Add some fish first!');return}
  const now=performance.now();if(now<nextFeed){message('The fish are still munching!');return}nextFeed=now+1400;feedFed=false;
  pellets=Array.from({length:9},(_,i)=>({x:w*(.39+i*.027)+rng(-10,10),y:h*.27+rng(-8,8),v:rng(19,36),t:0}));
  ring(w*.5,h*.29,'#ffe59e');message('Snack time!');
 }
 function drawFish(f){
- const p=palettes[slot], c=p.colors[f.i%7], sc=clamp(Math.min(w,h)/460,.67,1.48)*f.s, sway=Math.sin(f.phase)*(reduce.matches?.095:.21), tall=f.i%3===1?1.15:.88;
+ const p=palettes[slot], style=sandbox().theme||'classic', fc=style==='kitty'?['#fbc2da','#ff9da9','#ffe2aa','#f29fd5','#fdeaed','#cdbaff','#ffc4ad']:style==='kitten'?['#ffd3ac','#fce8bf','#d2bcfb','#eaa7bf','#d8e5f8','#8dede7','#f5cbc7']:p.colors;
+ const c=fc[(f.i+(effect?.k==='disco'&&!reduce.matches?Math.floor(last/190):0))%7], sc=clamp(Math.min(w,h)/460,.67,1.48)*f.s*(effect?.k==='giant'?1.8:1), sway=Math.sin(f.phase)*(reduce.matches?.095:.21), tall=f.i%3===1?1.15:.88;
+ if(f.k!=='fish')oddFish(f,c,sc,sway);else{
  ctx.save();ctx.translate(f.x,f.y);ctx.scale(sc*f.face,sc);ctx.rotate(f.wave>0&&!reduce.matches?Math.sin(f.phase*2)*f.wave*.23:clamp(f.vy*f.face*.005,-.23,.23));
  ctx.save();ctx.translate(-16,0);ctx.rotate(sway);ctx.beginPath();ctx.moveTo(1,0);ctx.quadraticCurveTo(-13,-9,-23,-11);ctx.quadraticCurveTo(-19,-4,-18,0);ctx.quadraticCurveTo(-20,6,-23,12);ctx.quadraticCurveTo(-10,10,1,0);ctx.fillStyle=c;ctx.globalAlpha=.88;ctx.fill();ctx.restore();
  ctx.save();ctx.scale(1,tall);ctx.beginPath();ctx.moveTo(-21,0);ctx.bezierCurveTo(-10,-19,20,-18,24,-2);ctx.bezierCurveTo(27,11,-7,16,-21,0);const glow=ctx.createLinearGradient(0,-14,0,15);glow.addColorStop(0,'#fff2e9');glow.addColorStop(.27,c);glow.addColorStop(1,c+'9a');ctx.fillStyle=glow;ctx.fill();ctx.strokeStyle='#fff3d6aa';ctx.lineWidth=.8;ctx.stroke();
- ctx.beginPath();ctx.moveTo(-4,3);ctx.quadraticCurveTo(-15,6,-10,12);ctx.quadraticCurveTo(-3,10,2,5);ctx.fillStyle='#49377772';ctx.fill();ellipse(ctx,14,-3,4.7,5.1,'#fff7e9');ellipse(ctx,15.6,-2.9,2.55,3.1,'#2b254b');ellipse(ctx,16,-4,.83,.87,'#ffffff');ellipse(ctx,13.8,4,3.6,1.6,'#fff0da8f');ctx.restore();ctx.restore();
+ ctx.beginPath();ctx.moveTo(-4,3);ctx.quadraticCurveTo(-15,6,-10,12);ctx.quadraticCurveTo(-3,10,2,5);ctx.fillStyle='#49377772';ctx.fill();ellipse(ctx,14,-3,4.7,5.1,'#fff7e9');ellipse(ctx,15.6,-2.9,2.55,3.1,'#2b254b');ellipse(ctx,16,-4,.83,.87,'#ffffff');ellipse(ctx,13.8,4,3.6,1.6,'#fff0da8f');if(style==='kitty'||style==='kitten')catBadge(style);ctx.restore();ctx.restore();}
  if(f.wave>0){ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.strokeStyle='#251b52';ctx.lineWidth=3.5;ctx.strokeText(name(f),f.x,f.y-21*sc);ctx.fillStyle='#fff2c4';ctx.fillText(name(f),f.x,f.y-21*sc)}
 }
 function animate(now){
- if(!room.open){frame=0;return}const dt=Math.min(.042,(now-last)/1000||0);last=now;ctx.drawImage(back,0,0,w,h);
+ if(!room.open){frame=0;return}const dt=Math.min(.042,(now-last)/1000||0);last=now;disasterStep(now);runSand(now);
+ ctx.save();
+ if(disaster?.k==='quake'&&!reduce.matches){ctx.translate(Math.sin(now*.073)*4,Math.cos(now*.055)*2);ctx.scale(1.012,1.013)}
+ ctx.drawImage(back,0,0,w,h);
+ if(effect?.k==='night'){ctx.fillStyle='#08092bbd';ctx.fillRect(0,0,w,h)}
+ themeOverlay(now);drawEffects(dt,now);paintSand();sandbox().props.forEach(drawProp);
  const top=Math.min(h*.40,132), bottom=Math.max(top+10,h-102), slow=reduce.matches?.65:1;
  for(const p of pellets){p.y+=p.v*dt;p.t+=dt}
  pellets=pellets.filter(p=>p.y<bottom+8&&p.t<9);
@@ -1469,6 +1781,9 @@ function animate(now){
   f.phase+=dt*(3+f.s*2)*slow;f.wave=Math.max(0,f.wave-dt);let target=null, near=Number.MAX_VALUE;
   if(pellets.length)for(const p of pellets){const d=Math.hypot(p.x-f.x,p.y-f.y);if(d<near){near=d;target=p}}
   if(target&&near<13){pellets.splice(pellets.indexOf(target),1);pop(target.x,target.y,3);if(!feedFed){message('They found the food!');feedFed=true}target=null}
+  if(!target&&effect?.k==='whirlpool'){
+   const a=now*.0026+f.i*.72;target={x:w*.5+Math.cos(a)*Math.min(w*.30,125+f.i%5*13),y:h*.54+Math.sin(a)*Math.min(h*.19,49+f.i%4*9)};
+  }
   if(!target&&goal&&now<goal.t&&f.curious){const a=f.i*2.399;target={x:clamp(goal.x+Math.cos(a)*(18+f.i*5),24,w-24),y:clamp(goal.y+Math.sin(a)*(12+f.i*4),top,bottom)}}
   if(target){const dx=target.x-f.x,dy=target.y-f.y, d=Math.hypot(dx,dy)||1,v=Math.min(d*2.4,pellets.length?118:145)*slow;f.vx+=(dx/d*v-f.vx)*Math.min(1,dt*6);f.vy+=(dy/d*v-f.vy)*Math.min(1,dt*6)}
   else{f.vx+=(f.face*(28+f.s*22)*slow-f.vx)*dt*.85;f.vy+=(Math.sin(f.phase*.54)*12*slow-f.vy)*dt*1.25}
@@ -1482,28 +1797,47 @@ function animate(now){
  for(const r of ripples){r.t+=dt;ctx.globalAlpha=Math.max(0,1-r.t/.55)*.65;for(let i=0;i<2;i++){ctx.beginPath();ctx.ellipse(r.x,r.y,7+r.t*120+i*8,5+r.t*84+i*5,0,0,TAU);ctx.strokeStyle=r.color;ctx.lineWidth=2;ctx.stroke()}ctx.globalAlpha=1}
  ripples=ripples.filter(r=>r.t<.55);
  for(const p of sparks){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=dt*30;ctx.globalAlpha=Math.max(0,1-p.t/.45);ellipse(ctx,p.x,p.y,3,3,p.c)}ctx.globalAlpha=1;sparks=sparks.filter(p=>p.t<.45);
- frame=requestAnimationFrame(animate);
+ ctx.restore();frame=requestAnimationFrame(animate);
 }
 const point=e=>{const b=canvas.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
-canvas.addEventListener('pointerdown',e=>{if(down)return;const [x,y]=point(e);down={id:e.pointerId,x,y,moved:false};canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.id)return;const [x,y]=point(e);if(Math.hypot(x-down.x,y-down.y)>7)down.moved=true;if(down.moved)attract(x,y,false)});
-canvas.addEventListener('pointerup',e=>{if(!down||e.pointerId!==down.id)return;const [x,y]=point(e),drag=down.moved;down=null;if(drag){attract(x,y,true);return}
+canvas.addEventListener('pointerdown',e=>{if(down)return;const [x,y]=point(e);down={id:e.pointerId,x,y,moved:false};canvas.setPointerCapture(e.pointerId);if(BRUSHES.includes(placement)){remember();sandStroke(x,y,placement)}});
+canvas.addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.id)return;const [x,y]=point(e);if(sandPaint){sandStroke(x,y,sandPaint.k);return}if(placement)return;if(Math.hypot(x-down.x,y-down.y)>7)down.moved=true;if(down.moved)attract(x,y,false)});
+canvas.addEventListener('pointerup',e=>{if(!down||e.pointerId!==down.id)return;const [x,y]=point(e),drag=down.moved;down=null;if(sandPaint){sandPaint=null;saveAt=performance.now()+700;return}if(placement){placeAt(x,y);return}if(tray){hideTray();return}if(drag){attract(x,y,true);return}
  const b=bubbles.findLast?bubbles.findLast(q=>Math.hypot(x-q.x,y-q.y)<q.r+5):[...bubbles].reverse().find(q=>Math.hypot(x-q.x,y-q.y)<q.r+5);
  if(b){bubbles.splice(bubbles.indexOf(b),1);pop(b.x,b.y);message('Pop!');return}
- const f=fish.reduce((best,q)=>{const d=Math.hypot((x-q.x)*.82,(y-q.y)*1.26);return d<best.d?{f:q,d}:best},{f:null,d:24});if(f.f){greet(f.f);return}attract(x,y,true)
+ const f=findFish(x,y);if(f){greet(f);return}attract(x,y,true);if(room.dataset.theme!=='classic')pop(x,y,room.dataset.theme==='glitter'?16:8)
 });
-canvas.addEventListener('pointercancel',()=>{down=null});
+canvas.addEventListener('pointercancel',()=>{down=null;sandPaint=null});
 $('twinNameForm').addEventListener('submit',e=>{e.preventDefault();if(pick===null)return;const value=$('twinName').value.trim();if(value){profiles[slot][pick]=value;try{localStorage.setItem('living-glass-twin-tank-'+slot,JSON.stringify(profiles[slot]))}catch{}message(value+' says hello!')}closeName();$('twinHello').focus({preventScroll:true})});
 $('twinCancelName').onclick=closeName;
 $('twinHello').onclick=()=>greet(fish[Math.floor(rng(0,fish.length))]);
 $('twinFeed').onclick=feed;
-$('twinBubbles').onclick=()=>{for(let n=0;n<8;n++)bubble(w*rng(.12,.9),h*rng(.52,.86));message('Tap a bubble to pop it!')};
-tabs.forEach((b,i)=>b.onclick=()=>reset(i));
+$('twinBubbles').onclick=()=>{hideTray();for(let n=0;n<33;n++)bubble(w*rng(.08,.93),h*rng(.49,.93));message('Bubble storm! Tap to pop them!')};
+
+tabs.forEach((b,i)=>b.onclick=()=>{if(i===slot)return;saveSandbox();reset(i)});
+$('twinAdd').onclick=()=>setTray('twinAddTray');
+$('twinChaos').onclick=()=>setTray('twinChaosTray');
+$('twinThemes').onclick=()=>setTray('twinThemesTray');
+$('twinReset').onclick=()=>{ $('twinResetName').textContent=slot?'Moon Tank':'Star Tank';setTray('twinResetTray')};
+$('twinStarter').onclick=()=>resetTank(false);
+$('twinEmpty').onclick=()=>resetTank(true);
+$('twinUndo').onclick=undo;
+$('twinErase').onclick=()=>choosePlace('erase');
+$('twinDonePlacing').onclick=()=>{clearPlacement();message('Done! Tap Add stuff to build more.')};
+room.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add;addStock(k==='school'?'fish':k,k==='school'?8:1)});
+room.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>choosePlace(b.dataset.place));
+room.querySelectorAll('[data-sand]').forEach(b=>b.onclick=()=>pickSand(b.dataset.sand));
+room.querySelectorAll('[data-chaos]').forEach(b=>b.onclick=()=>chaos(b.dataset.chaos));
+room.querySelectorAll('[data-disaster]').forEach(b=>b.onclick=()=>disasterStart(b.dataset.disaster));
+room.querySelectorAll('[data-tray-done]').forEach(b=>b.onclick=hideTray);
+room.querySelectorAll('[data-theme-pick]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themePick));
+window.addEventListener('pagehide',()=>{if(room.open)saveSandbox()});
+
 $('twinExit').onclick=()=>room.close();
-room.addEventListener('cancel',e=>{if(!$('twinNameForm').hidden){e.preventDefault();closeName()}});
+room.addEventListener('cancel',e=>{if(!$('twinNameForm').hidden){e.preventDefault();closeName()}else if(tray||placement){e.preventDefault();hideTray();clearPlacement()}});
 document.addEventListener('keydown',e=>{if(room.open)e.stopPropagation()},true);
 window.addEventListener('resize',()=>{if(room.open)size()});
-room.addEventListener('close',()=>{cancelAnimationFrame(frame);frame=0;closeName();if(!home.open)home.showModal();$('homeTwins').focus({preventScroll:true})});
+room.addEventListener('close',()=>{cancelAnimationFrame(frame);frame=0;saveSandbox();hideTray();clearPlacement();closeName();if(!home.open)home.showModal();$('homeTwins').focus({preventScroll:true})});
 $('homeTwins').onclick=()=>{if(!ctx)return;home.close();room.showModal();size();reset(slot);last=performance.now();frame=requestAnimationFrame(animate)};
 })();
 </script></body></html>
