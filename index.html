@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Living Glass v0.9.3 · Aquarium Studio</title><style>*{box-sizing:border-box}body{margin:0;background:#071c20;color:#e5f5ed;font:15px system-ui}canvas{display:block;touch-action:none;width:100%;height:100%}#view{position:fixed;inset:0}header,footer{position:fixed;left:12px;right:12px;background:#092328c9;border:1px solid #ffffff30;border-radius:16px;padding:12px;backdrop-filter:blur(12px)}header{top:12px;pointer-events:none}footer{bottom:12px;max-height:45vh;overflow:auto}button,select{background:#24484a;color:white;border:1px solid #ffffff35;border-radius:10px;padding:10px;margin:3px;font:inherit}small{color:#b3d1c7}#status{margin:5px} 
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Living Glass v0.9.4 · Aquarium Studio</title><style>*{box-sizing:border-box}body{margin:0;background:#071c20;color:#e5f5ed;font:15px system-ui}canvas{display:block;touch-action:none;width:100%;height:100%}#view{position:fixed;inset:0}header,footer{position:fixed;left:12px;right:12px;background:#092328c9;border:1px solid #ffffff30;border-radius:16px;padding:12px;backdrop-filter:blur(12px)}header{top:12px;pointer-events:none}footer{bottom:12px;max-height:45vh;overflow:auto}button,select{background:#24484a;color:white;border:1px solid #ffffff35;border-radius:10px;padding:10px;margin:3px;font:inherit}small{color:#b3d1c7}#status{margin:5px} 
 header{left:10px;right:auto;top:max(8px,env(safe-area-inset-top));padding:7px 10px;font-size:12px;background:#09232899}header small{display:none}#quick{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));right:10px;display:flex;gap:5px;z-index:5}#quick button{margin:0;background:#12363ddd;min-height:44px}footer{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 54px);max-height:60dvh;overscroll-behavior:contain;z-index:4;padding:10px}footer[hidden]{display:none!important}.drawerHead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-10px;background:#102f35;z-index:1;padding:4px;border-radius:8px}#profile{position:fixed;left:10px;right:10px;top:48px;z-index:3;pointer-events:none;font-size:12px;max-width:420px}body.relaxed header,body.relaxed #profile,body.relaxed #quickFeed{display:none!important} @media(min-width:700px){footer{left:auto;width:420px}} body.tv #quick,body.tv header,body.tv #profile,body.tv footer{display:none!important}#tvExit{display:none;position:fixed;z-index:10;right:12px;bottom:12px}body.tv.reveal #tvExit{display:block}#tvPanel label{display:block;margin:8px 0}#tvPanel input[type=url]{display:block;width:100%;min-width:0;background:#071c20;color:#e5f5ed;border:1px solid #ffffff35;border-radius:8px;padding:10px;font:inherit}#tvPanel small[role=status]{display:block;margin:6px 0;line-height:1.4;overflow-wrap:anywhere}#ytDock[hidden]{display:none!important}#ytDock a,#tvPanel a{color:#9ce6dc}#ytFrame iframe{display:block;width:100%;min-width:200px;min-height:200px;border:0}#ytDock{max-height:95dvh;overflow:auto}#ytDockHead{display:flex;justify-content:space-between;align-items:center;gap:8px}#ytDockStatus{display:block;padding:5px;overflow-wrap:anywhere}/* Desktop-first controls keep the glass clear. */
 :root{color-scheme:dark;--lg-ink:#e8f8f3;--lg-dim:#aac4c0}
 body{background:#101818;color:var(--lg-ink)}
@@ -142,9 +142,14 @@ body.lofi-active #quick #quickFeed{display:none}
 #twinRoom .twin-tools button{box-shadow:0 4px 13px #0d142650}
 #twinRoom h2{letter-spacing:.016em;color:#ebf9f4;text-shadow:0 2px 14px #152b2c}
 #twinRoom .twin-kicker{color:#c5ded8}
+</style><style>
+.twin-corner{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;width:max-content}
+#twinRoom #twinSounds{background:#213a44;color:#e5f9f1;min-height:39px}
+#twinRoom #twinSounds[aria-pressed=false]{background:#2b2730;color:#dfd2e6}
+@media(max-width:530px){.twin-corner{flex-direction:column;gap:3px;align-items:flex-end}#twinRoom #twinSounds,#twinRoom #twinExit{min-height:30px;padding:5px 7px;font-size:11px}.twin-top{padding-right:1px}}
 </style></head><body><dialog id="twinRoom" aria-labelledby="twinTitle">
  <div class="twin-scene"><canvas id="twinCanvas" aria-label="Interactive play aquarium. Tap a fish to say hello or drag to lead the school."></canvas></div>
- <div class="twin-top"><div><p class="twin-kicker">LIVING GLASS SANDBOX</p><h2 id="twinTitle">ULTRA TWIN MODE</h2></div><button id="twinExit" autofocus>← Main menu</button></div>
+ <div class="twin-top"><div><p class="twin-kicker">LIVING GLASS SANDBOX</p><h2 id="twinTitle">ULTRA TWIN MODE</h2></div><div class="twin-corner"><button id="twinSounds" aria-label="Sandbox sound effects" aria-pressed="true">Sound: on</button><button id="twinExit" autofocus>← Main menu</button></div></div>
  <div class="twin-profiles" aria-label="Choose a saved play tank">
   <button data-twin="0" aria-pressed="true">✦ Star Tank</button><button data-twin="1" aria-pressed="false">☾ Moon Tank</button>
  </div>
@@ -177,7 +182,7 @@ body.lofi-active #quick #quickFeed{display:none}
  <button id="twinDonePlacing" hidden>✓ Done</button>
 
 </dialog>
-<div id="view" aria-label="3D aquarium"></div><div id="startup" role="status">Opening the aquarium…</div><header><b>LIVING GLASS</b> · 0.9.3 · Aquarium Studio<br><small>Drag to orbit · Scroll to zoom · Shift-drag to pan · T for TV</small></header><div id="profile" style="display:none;padding:8px;background:#102f35;border-radius:8px"></div><nav id="quick"><button id="quickHome" title="Main menu (H)">Home</button><button id="tvStart" hidden>TV mode</button><button id="lofiToggle" aria-pressed="false" title="Toggle the Lo-Fi aquarium">Lo-Fi</button><button id="lofiEQ" hidden aria-label="Lo-Fi equalizer" aria-pressed="false" title="Make the neon school move to the Lo-Fi soundtrack">EQ</button><button id="quickFeed">Feed</button><button id="quickReset" title="Center the aquarium (R)">Center view</button><button id="menuToggle" aria-expanded="false" aria-controls="drawer">Controls</button></nav><dialog id="worldHome" aria-labelledby="homeTitle">
+<div id="view" aria-label="3D aquarium"></div><div id="startup" role="status">Opening the aquarium…</div><header><b>LIVING GLASS</b> · 0.9.4 · Aquarium Studio<br><small>Drag to orbit · Scroll to zoom · Shift-drag to pan · T for TV</small></header><div id="profile" style="display:none;padding:8px;background:#102f35;border-radius:8px"></div><nav id="quick"><button id="quickHome" title="Main menu (H)">Home</button><button id="tvStart" hidden>TV mode</button><button id="lofiToggle" aria-pressed="false" title="Toggle the Lo-Fi aquarium">Lo-Fi</button><button id="lofiEQ" hidden aria-label="Lo-Fi equalizer" aria-pressed="false" title="Make the neon school move to the Lo-Fi soundtrack">EQ</button><button id="quickFeed">Feed</button><button id="quickReset" title="Center the aquarium (R)">Center view</button><button id="menuToggle" aria-expanded="false" aria-controls="drawer">Controls</button></nav><dialog id="worldHome" aria-labelledby="homeTitle">
  <div class="home-top"><span>LIVING GLASS <i>·</i> AQUARIUM STUDIO</span><button id="homeClose" aria-label="Close main menu">Close ✕</button></div>
  <h1 id="homeTitle">Choose your aquarium</h1>
  <p class="home-intro">Jump into a stocked world, mix your own look, or pick up where you left off.</p>
@@ -1890,7 +1895,7 @@ function undo(){
  const raw=history[slot].pop();
  clearPlacement();hideTray();
  if(!raw){message('Nothing to undo in this tank yet.');return}
- const d=JSON.parse(raw);sandboxes[slot]=d.s;profiles[slot]=d.names;saveSandbox(false);reset(slot);message('Undone!');
+ const d=JSON.parse(raw);sandboxes[slot]=d.s;profiles[slot]=d.names;saveSandbox(false);reset(slot);message('Undone!');twinSound.play('rewind');
 }
 function setTray(id){
  closeName();clearPlacement();const next=id===tray?null:id;hideTray();if(!next)return;
@@ -1918,7 +1923,7 @@ function addStock(k,n=1){
  remember();hideTray();
  let next=0;const used=new Set([...s.stock.map(f=>f.i),...Object.keys(profiles[slot]).filter(k=>/^\d+$/.test(k)).map(Number)]);
  for(let j=0;j<n;j++){while(used.has(next))next++;const f={i:next++,k};s.stock.push(f);fish.push(spawn(f,w*rng(.40,.60),h*rng(.43,.62)))}
- saveSandbox();pop(w*.5,h*.49,9);message(n>1?n+' new fish joined the school!':'Added a '+label(k)+'!');
+ saveSandbox();twinSound.play(k==='shark'?'shark':k==='jelly'?'jelly':'add');pop(w*.5,h*.49,9);message(n>1?n+' new fish joined the school!':'Added a '+label(k)+'!');
 }
 function placeAt(x,y){
  const s=sandbox();
@@ -1930,18 +1935,19 @@ function placeAt(x,y){
   message('Tap closer to a fish or decoration.');return;
  }
  if(s.props.length>=36){message('36 decorations! Try Eraser or reset for more room.');return}
- remember();s.props.push({k:placement,x:clamp(x/w,0,1),y:clamp(y/h,0,1)});saveSandbox();pop(x,y,5);message(label(placement)+' placed! Tap again for another.');
+ remember();s.props.push({k:placement,x:clamp(x/w,0,1),y:clamp(y/h,0,1)});saveSandbox();twinSound.play('place');pop(x,y,5);message(label(placement)+' placed! Tap again for another.');
 }
 function findFish(x,y){
  return fish.reduce((best,f)=>{const d=Math.hypot((x-f.x)*.82,(y-f.y)*1.2);const extra=f.k==='shark'?12:0;return d<best.d&&d<25+extra?{f,d}:best},{f:null,d:Infinity}).f
 }
 function resetTank(empty){
  remember();sandboxes[slot]={stock:empty?[]:defaultFish(),props:[],sand:"",theme:sandbox().theme||"classic"};profiles[slot]={};saveSandbox(false);reset(slot);
- message(empty?'Blank tank! Tap Add stuff to make it yours.':'Fresh tank! The starter fish are back.');
+ twinSound.play('rewind');message(empty?'Blank tank! Tap Add stuff to make it yours.':'Fresh tank! The starter fish are back.');
 }
 const effectMessages={disco:'Fish disco! Watch them dance and change colors.',giant:'Giant fish! Even the tiny shark got bigger.',whirlpool:'Whirlpool! Watch everyone orbit the middle.',rainbow:'Rainbow rain!',night:'Lights out. Look for glowing fish!',normal:'Back to calm.'};
 function chaos(k){
  hideTray();flash=[];
+ twinSound.play(({disco:'disco',giant:'giant',whirlpool:'whirl',rainbow:'glitter',night:'pop',normal:'rewind'})[k]);
  effect=k==='normal'?null:{k,end:performance.now()+(k==='night'?22000:11000)};
  if(k==='rainbow')remember();message(effectMessages[k]);
  if(k!=='normal')pop(w*.5,h*.52,12);
@@ -2004,11 +2010,11 @@ function setTheme(k){
  if(sandbox().theme!==k){remember();sandbox().theme=k;saveSandbox()}
  room.dataset.theme=k;paintBackdrop();hideTray();
  room.querySelectorAll('[data-theme-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themePick===k)));
- if(k!=='classic')pop(w*.5,h*.42,18);
+ if(k!=='classic'){pop(w*.5,h*.42,18);twinSound.play(k==='glitter'?'glitter':'kitty')}
  message(k==='kitty'?'Hello Kitty Mode: rose lighting, pink fish, and a bow ornament.':k==='kitten'?'Cute Kitten Mode: warm lighting and a paw-print stone.':k==='glitter'?'Glitter Mode! Tap the water to send sparkles flying.':'Classic tank.');
 }
 function pickSand(k){
- hideTray();closeName();placement=k;$('twinDonePlacing').hidden=false;
+ hideTray();closeName();placement=k;$('twinDonePlacing').hidden=false;twinSound.play('sand');
  message(k==='scoop'?'Drag across a pile to scoop out sand.':'Press and hold to pour. Drag to build sand hills!');
 }
 function sandPoint(x,y,c){
@@ -2032,7 +2038,7 @@ function sandStroke(x,y,k){
 }
 function runSand(now){
  if(now-sandTick<27)return;sandTick=now;
- if(sandPaint&&sandPaint.k!=='scoop')sandPoint(sandPaint.x,sandPaint.y,sandPaint.k);
+ if(sandPaint&&sandPaint.k!=='scoop'){sandPoint(sandPaint.x,sandPaint.y,sandPaint.k);twinSound.play('sand')}
  if(immersed&&effect?.k==='rainbow'&&Math.random()<.34)sandPoint(w*rng(.09,.91),h*rng(.21,.37),'rainbowSand');
  if(sandMoving){
   let moved=false;
@@ -2062,6 +2068,7 @@ function paintSand(){
 }
 function disasterStart(k){
  hideTray();clearPlacement();remember();
+ twinSound.play(k==='meteor'?'meteor':k);
  disaster={k,end:performance.now()+(k==='meteor'?5500:5900),next:0,lastX:w*.5};
  if(k==='quake')message('Earthquake! Watch the decorations wobble and sand slide.');
  if(k==='meteor')message('Meteor shower! Candy rocks are falling into the tank.');
@@ -2074,7 +2081,7 @@ function disasterStep(now){
  if(now<d.next)return;
  d.next=now+(d.k==='meteor'?370:145);
  if(d.k==='meteor'){
-  d.lastX=w*rng(.08,.92);sandPoint(d.lastX,h*rng(.23,.45),'rainbowSand');ring(d.lastX,h*.29,'#ffdbef');
+  twinSound.play('meteor');d.lastX=w*rng(.08,.92);sandPoint(d.lastX,h*rng(.23,.45),'rainbowSand');ring(d.lastX,h*.29,'#ffdbef');
   if(!reduce.matches)pop(d.lastX,h*.29,9)
  }else{
   const shift=d.k==='wave'?1:(Math.random()<.5?-1:1);
@@ -2154,7 +2161,7 @@ function pop(x,y,qty=7){if(sparks.length>80)return;for(let i=0;i<qty;i++){const 
 function closeName(){pick=null;$('twinNameForm').hidden=true}
 function greet(f){
  if(!f){message('Add a fish to give it a name!');return}
- f.wave=1.1;pop(f.x,f.y,5);message('Hi, '+name(f)+'!');
+ f.wave=1.1;twinSound.play(f.k==='jelly'?'jelly':'hello');pop(f.x,f.y,5);message('Hi, '+name(f)+'!');
  pick=f.i;$('twinName').value=profiles[slot][f.i]||'';$('twinName').placeholder=defaultName(f);$('twinNameForm').hidden=false;
 }
 function attract(x,y,useRing){goal={x,y,t:performance.now()+1350};if(useRing)ring(x,y,palettes[slot].foam)}
@@ -2162,7 +2169,7 @@ function feed(){
  if(!fish.length){message('Add some fish first!');return}
  const now=performance.now();if(now<nextFeed){message('The fish are still munching!');return}nextFeed=now+1400;feedFed=false;
  pellets=Array.from({length:9},(_,i)=>({x:w*(.39+i*.027)+rng(-10,10),y:h*.27+rng(-8,8),v:rng(19,36),t:0}));
- ring(w*.5,h*.29,'#ffe59e');message('Snack time!');
+ ring(w*.5,h*.29,'#ffe59e');twinSound.play('food');message('Snack time!');
 }
 function drawFish(f){
  const p=palettes[slot], style=sandbox().theme||'classic', fc=style==='kitty'?['#fbc2da','#ff9da9','#ffe2aa','#f29fd5','#fdeaed','#cdbaff','#ffc4ad']:style==='kitten'?['#ffd3ac','#fce8bf','#d2bcfb','#eaa7bf','#d8e5f8','#8dede7','#f5cbc7']:p.colors;
@@ -2188,7 +2195,7 @@ function animate(now){
  for(const f of fish){
   f.phase+=dt*(3+f.s*2)*slow;f.wave=Math.max(0,f.wave-dt);let target=null, near=Number.MAX_VALUE;
   if(pellets.length)for(const p of pellets){const d=Math.hypot(p.x-f.x,p.y-f.y);if(d<near){near=d;target=p}}
-  if(target&&near<13){pellets.splice(pellets.indexOf(target),1);pop(target.x,target.y,3);if(!feedFed){message('They found the food!');feedFed=true}target=null}
+  if(target&&near<13){pellets.splice(pellets.indexOf(target),1);twinSound.play(f.k==='shark'?'shark':'chomp');pop(target.x,target.y,3);if(!feedFed){message('They found the food!');feedFed=true}target=null}
   if(!target&&effect?.k==='whirlpool'){
    const a=now*.0026+f.i*.72;target={x:w*.5+Math.cos(a)*Math.min(w*.30,125+f.i%5*13),y:h*.54+Math.sin(a)*Math.min(h*.19,49+f.i%4*9)};
   }
@@ -2217,15 +2224,15 @@ canvas.addEventListener('pointerdown',e=>{if(down)return;const [x,y]=point(e);do
 canvas.addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.id)return;const [x,y]=point(e);if(sandPaint){sandStroke(x,y,sandPaint.k);return}if(placement)return;if(Math.hypot(x-down.x,y-down.y)>7)down.moved=true;if(down.moved)attract(x,y,false)});
 canvas.addEventListener('pointerup',e=>{if(!down||e.pointerId!==down.id)return;const [x,y]=point(e),drag=down.moved;down=null;if(sandPaint){sandPaint=null;saveAt=performance.now()+700;return}if(placement){placeAt(x,y);return}if(tray){hideTray();return}if(drag){attract(x,y,true);return}
  const b=bubbles.findLast?bubbles.findLast(q=>Math.hypot(x-q.x,y-q.y)<q.r+5):[...bubbles].reverse().find(q=>Math.hypot(x-q.x,y-q.y)<q.r+5);
- if(b){bubbles.splice(bubbles.indexOf(b),1);pop(b.x,b.y);message('Pop!');return}
- const f=findFish(x,y);if(f){greet(f);return}attract(x,y,true);if(room.dataset.theme!=='classic')pop(x,y,room.dataset.theme==='glitter'?16:8)
+ if(b){bubbles.splice(bubbles.indexOf(b),1);twinSound.play('pop');pop(b.x,b.y);message('Pop!');return}
+ const f=findFish(x,y);if(f){greet(f);return}attract(x,y,true);if(room.dataset.theme!=='classic'){pop(x,y,room.dataset.theme==='glitter'?16:8);if(room.dataset.theme==='glitter')twinSound.play('glitter')}else twinSound.play('pop')
 });
 canvas.addEventListener('pointercancel',()=>{down=null;sandPaint=null});
 $('twinNameForm').addEventListener('submit',e=>{e.preventDefault();if(pick===null)return;const value=$('twinName').value.trim();if(value){profiles[slot][pick]=value;try{localStorage.setItem('living-glass-twin-tank-'+slot,JSON.stringify(profiles[slot]))}catch{}message(value+' says hello!')}closeName();$('twinHello').focus({preventScroll:true})});
 $('twinCancelName').onclick=closeName;
 $('twinHello').onclick=()=>greet(fish[Math.floor(rng(0,fish.length))]);
 $('twinFeed').onclick=feed;
-$('twinBubbles').onclick=()=>{hideTray();for(let n=0;n<33;n++)bubble(w*rng(.08,.93),h*rng(.49,.93));message('Bubble storm! Tap to pop them!')};
+$('twinBubbles').onclick=()=>{hideTray();twinSound.play('jelly');for(let n=0;n<33;n++)bubble(w*rng(.08,.93),h*rng(.49,.93));message('Bubble storm! Tap to pop them!')};
 
 tabs.forEach((b,i)=>b.onclick=()=>{if(i===slot)return;saveSandbox();reset(i)});
 $('twinAdd').onclick=()=>setTray('twinAddTray');
@@ -2251,6 +2258,83 @@ room.addEventListener('cancel',e=>{if(!$('twinNameForm').hidden){e.preventDefaul
 document.addEventListener('keydown',e=>{if(room.open)e.stopPropagation()},true);
 window.addEventListener('resize',()=>{if(room.open)size()});
 room.addEventListener('close',()=>{cancelAnimationFrame(frame);frame=0;if(immersed)window.livingTwin3D.end();immersed=false;saveSandbox();hideTray();clearPlacement();closeName();if(!home.open)home.showModal();$('homeTwins').focus({preventScroll:true})});
+// Short original synth sounds. No media downloads, no input permissions.
+const twinSound=(()=>{
+ let c=null, master=null, stopAt=0, active=0, mute=false, seed=0, bedSource=null, bedGain=null;
+ try{mute=localStorage.getItem('living-glass-twin-muted')==='yes'}catch{}
+ const audioButton=$('twinSounds');
+ const lastCue={};
+ function update(){audioButton.textContent=mute?'Sound: off':'Sound: on';audioButton.setAttribute('aria-pressed',String(!mute))}
+ function unlock(){
+  if(mute||!room.open)return;
+  try{
+   if(!c){const API=window.AudioContext||window.webkitAudioContext;if(!API)return;c=new API();
+    master=c.createGain();master.gain.value=.39;const compressor=c.createDynamicsCompressor();
+    compressor.threshold.value=-18;compressor.knee.value=18;compressor.ratio.value=4;master.connect(compressor);compressor.connect(c.destination);
+   }
+   if(c.state==='suspended')c.resume().catch(()=>{});
+  }catch{}
+ }
+ function chirp(from,to,delay,duration,level,sound='sine',target=master){
+  if(!c||active>=35||mute)return;
+  const now=c.currentTime+delay,o=c.createOscillator(),v=c.createGain();
+  o.type=sound;o.frequency.setValueAtTime(Math.max(28,from),now);o.frequency.exponentialRampToValueAtTime(Math.max(28,to),now+duration*.87);
+  v.gain.setValueAtTime(.0001,now);v.gain.exponentialRampToValueAtTime(level,now+Math.min(duration*.20,.026));v.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  o.connect(v);v.connect(target);o.start(now);o.stop(now+duration+.012);active++;
+  o.onended=()=>{active--;o.disconnect();v.disconnect()};
+ }
+ function noise(hz,delay,dur,level,filterType='lowpass',q=.8){
+  if(!c||active>=35||mute)return;const now=c.currentTime+delay,n=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();
+  const data=c.createBuffer(1,Math.floor(c.sampleRate*dur),c.sampleRate);let buf=data.getChannelData(0);
+  for(let i=0;i<buf.length;i++)buf[i]=(Math.random()*2-1);
+  n.buffer=data;f.type=filterType;f.frequency.value=hz;f.Q.value=q;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(level,now+Math.min(.055,dur*.20));g.gain.exponentialRampToValueAtTime(.0001,now+dur*.99);
+  n.connect(f);f.connect(g);g.connect(master);n.start(now);active++;n.onended=()=>{active--;n.disconnect();f.disconnect();g.disconnect()};
+ }
+ function play(k){
+  if(mute||!room.open)return;unlock();if(!c)return;
+  const now=performance.now(), gap=k==='pop'?58:k==='chomp'?120:k==='sand'?260:105;
+  if(now-(lastCue[k]||-1e6)<gap)return;lastCue[k]=now;
+  const p=1+(Math.sin(++seed*2.39)*.10);
+  switch(k){
+   case 'pop':chirp(1100*p,170,0,.081,.28);chirp(380*p,720,.026,.061,.062);break;
+   case 'chomp':chirp(260*p,94,0,.088,.20,'triangle');chirp(305*p,120,.078,.082,.19,'triangle');noise(1100,.016,.105,.088,'bandpass',2.8);break;
+   case 'shark':chirp(175,59,0,.17,.22,'sawtooth');chirp(275,102,.16,.117,.20,'triangle');chirp(410,128,.28,.12,.14);noise(910,.05,.30,.14,'bandpass',1.6);break;
+   case 'food':for(let i=0;i<3;i++)chirp((670+i*230)*p,205+i*40,i*.072,.10,.16,'triangle');break;
+   case 'hello':chirp(250*p,720,0,.102,.15,'triangle');chirp(740,360,.11,.17,.19,'triangle');chirp(420,560,.21,.12,.10);break;
+   case 'place':chirp(330*p,77,0,.135,.24,'triangle');chirp(280,710,.082,.13,.13);break;
+   case 'add':chirp(420*p,780,0,.14,.15,'triangle');chirp(560*p,1010,.11,.105,.10);break;
+   case 'sand':noise(1540,0,.23,.072,'bandpass',.75);chirp(840*p,450,0,.082,.042);break;
+   case 'quake':noise(235,0,.92,.26);for(let i=0;i<4;i++)chirp(104-i*8,46,i*.14,.27,.15,'triangle');
+    chirp(270,565,.68,.18,.17,'triangle');chirp(550,170,.85,.22,.14,'triangle');break;
+   case 'meteor':noise(1380,0,.29,.14,'bandpass',.75);chirp(1300*p,148,0,.333,.14,'triangle');chirp(124,50,.28,.21,.20,'triangle');break;
+   case 'wave':noise(870,0,.81,.23);chirp(140,470,0,.37,.12);chirp(450,82,.36,.50,.18,'triangle');break;
+   case 'glitter':for(let i=0;i<6;i++)chirp([590,749,928,1150,1356,1148][i]*p,790+i*70,i*.073,.24,.105,'sine');break;
+   case 'kitty':chirp(710,1090,0,.14,.16,'triangle');chirp(1090,490,.12,.37,.19,'triangle');chirp(415,352,.139,.22,.073,'sine');break;
+   case 'jelly':chirp(250,630,0,.15,.19);chirp(635,205,.14,.22,.23,'triangle');break;
+   case 'disco':for(let i=0;i<6;i++){chirp([165,221,330,262,196,132][i],71+i*7,i*.115,.16,.18,'triangle');noise(5100,i*.115+.02,.04,.055,'highpass')}break;
+   case 'giant':chirp(420,53,0,.46,.26,'triangle');chirp(96,49,.31,.43,.19);break;
+   case 'whirl':for(let i=0;i<5;i++)chirp(250+i*170,99+i*70,i*.065,.23,.14,'triangle');break;
+   case 'rewind':for(let i=0;i<4;i++)chirp(520-i*65,990-i*185,i*.06,.11,.13,'triangle');break;
+   default:chirp(360*p,520,0,.10,.10,'triangle');break;
+  }
+ }
+ function hush(){
+  if(!c||!master)return;const now=c.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(0,now,.014)
+ }
+ function ready(){
+  if(!c||!master||mute)return;master.gain.cancelScheduledValues(c.currentTime);master.gain.setTargetAtTime(.39,c.currentTime,.018)
+ }
+ audioButton.onclick=()=>{
+  mute=!mute;try{localStorage.setItem('living-glass-twin-muted',mute?'yes':'no')}catch{}
+  update();if(mute){hush();message('Sandbox sounds muted.')}else{unlock();ready();play('hello');message('Sandbox sounds on.')}
+ };
+ room.addEventListener('pointerdown',()=>{unlock();ready()},{capture:true,passive:true});
+ room.addEventListener('keydown',()=>{unlock();ready()},{capture:true});
+ room.addEventListener('close',hush);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();else if(room.open)ready()});
+ update();return {play};
+})();
+
 $('homeTwins').onclick=()=>{if(!ctx)return;home.close();room.showModal();size();reset(slot);try{immersed=window.livingTwin3D?.start(canvas.parentElement,w,h)||false}catch(e){window.livingTwin3D?.end();immersed=false}last=performance.now();frame=requestAnimationFrame(animate)};
 })();
 </script></body></html>
